@@ -1,309 +1,1064 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light only">
-<title>StudyHub Pro • Free Exam & SPPU App</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
-body{background:#f8fafc!important;color:#0f172a!important;padding-bottom:80px}
-.auth{position:fixed;inset:0;background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);display:flex;justify-content:center;align-items:center;z-index:99;padding:20px}
-.card-a{background:#fff;width:100%;max-width:370px;padding:26px 22px;border-radius:24px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
-.logo-c{width:60px;height:60px;background:#eff6ff;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 10px}
-.sw-box{display:flex;background:#f1f5f9;padding:4px;border-radius:12px;margin:14px 0}
-.sw-btn{flex:1;padding:9px;border:none;background:none;font-weight:bold;font-size:13px;color:#64748b;border-radius:9px;cursor:pointer}
-.sw-btn.act{background:#fff;color:#1d4ed8;box-shadow:0 2px 6px rgba(0,0,0,.08)}
-.err{color:#dc2626;font-size:12px;font-weight:bold;margin-bottom:8px;display:none}
-.inp{width:100%;padding:12px 14px;margin:6px 0;border:1.5px solid #e2e8f0;border-radius:12px;font-size:14px;background:#f8fafc;color:#0f172a;outline:none}
-.inp:focus{border-color:#2563eb;background:#fff}
-.btn{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;border:none;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:bold;cursor:pointer;box-shadow:0 4px 10px rgba(37,99,235,.25)}
-.hdr{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;border-radius:0 0 18px 18px}
-.h-btns{display:flex;gap:8px}
-.ic-b{background:rgba(255,255,255,.15);color:#fff;border:none;width:36px;height:36px;border-radius:11px;font-size:16px;cursor:pointer}
-.box{padding:16px;max-width:500px;margin:auto}
-.hero{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:18px;border-radius:18px;margin-bottom:16px;box-shadow:0 8px 20px rgba(37,99,235,.2)}
-.hero h3{font-size:17px;margin-bottom:4px}
-.hero p{font-size:12px;opacity:.9;line-height:1.4}
-.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
-.pill{background:#fff;color:#475569;border:1px solid #e2e8f0;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap;cursor:pointer}
-.pill.act{background:#0f172a;color:#fff;border-color:#0f172a}
-.item{background:#fff;padding:16px;border-radius:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;border:1px solid #f1f5f9;box-shadow:0 4px 12px rgba(15,23,42,.04)}
-.opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1.5px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:14px}
-.nav{position:fixed;bottom:0;left:0;width:100%;background:#fff;display:flex;border-top:1px solid #e2e8f0;padding:10px 0;z-index:50}
-.nav button{flex:1;background:none;border:none;font-weight:bold;color:#1e3a8a;font-size:13px;cursor:pointer}
-.hide{display:none!important}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <title>StudyHub Pro • Free Exam &amp; SPPU App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: #f8fafc !important; color: #0f172a !important; padding-bottom: 84px; min-height: 100vh; }
+    .auth { position: fixed; inset: 0; background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb); display: flex; justify-content: center; align-items: center; z-index: 99; padding: 20px; overflow-y: auto; }
+    .card-a { background: #fff; width: 100%; max-width: 390px; padding: 24px 22px; border-radius: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0, 0, 0, .35); }
+    .logo-c { width: 58px; height: 58px; background: #eff6ff; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 10px; }
+    .lang-bar { display: flex; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 12px; margin: 12px 0 6px; }
+    .lang-btn { flex: 1; padding: 8px 6px; border: none; background: transparent; border-radius: 9px; font-size: 13px; font-weight: 700; color: #475569; cursor: pointer; transition: all .18s ease; }
+    .lang-btn.act { background: #1d4ed8; color: #fff; box-shadow: 0 2px 8px rgba(29, 78, 216, .28); }
+    .sw-box { display: flex; background: #f1f5f9; padding: 4px; border-radius: 12px; margin: 12px 0; }
+    .sw-btn { flex: 1; padding: 9px 6px; border: none; background: none; font-weight: 700; font-size: 12.5px; color: #64748b; border-radius: 9px; cursor: pointer; transition: all .18s ease; }
+    .sw-btn.act { background: #fff; color: #1d4ed8; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+    .err { color: #dc2626; background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; margin-bottom: 8px; display: none; text-align: left; }
+    .inp { width: 100%; padding: 12px 14px; margin: 6px 0; border: 1.5px solid #e2e8f0; border-radius: 12px; font-size: 14px; background: #f8fafc; color: #0f172a; outline: none; }
+    .inp:focus { border-color: #2563eb; background: #fff; }
+    .btn { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; border: none; padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 10px rgba(37, 99, 235, .25); white-space: nowrap; }
+    .btn:active { transform: scale(.98); }
+    .btn-sec { background: #475569; box-shadow: 0 3px 8px rgba(15, 23, 42, .15); }
+    .btn-wiki { width: 100%; margin-top: 14px; background: #0f766e; box-shadow: 0 4px 10px rgba(15, 118, 110, .25); }
+    .hdr { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 13px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 50; border-radius: 0 0 18px 18px; box-shadow: 0 6px 18px rgba(15, 23, 42, .18); }
+    .hdr-brand { min-width: 0; flex: 1; }
+    .hdr-brand b { display: block; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hdr-brand small { display: block; color: #93c5fd; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .h-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .lang-sel { background: rgba(255, 255, 255, .16); color: #fff; border: 1px solid rgba(255, 255, 255, .28); border-radius: 10px; padding: 7px 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; outline: none; }
+    .lang-sel option { background: #0f172a; color: #fff; }
+    .ic-b { background: rgba(255, 255, 255, .15); color: #fff; border: none; width: 34px; height: 34px; border-radius: 10px; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .box { padding: 16px; max-width: 540px; margin: auto; }
+    .hero { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; padding: 18px; border-radius: 18px; margin-bottom: 16px; box-shadow: 0 8px 20px rgba(37, 99, 235, .2); }
+    .hero h3 { font-size: 17px; margin-bottom: 5px; }
+    .hero p { font-size: 12.5px; opacity: .94; line-height: 1.5; }
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill { background: #fff; color: #475569; border: 1px solid #e2e8f0; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .pill.act { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .item { background: #fff; padding: 15px; border-radius: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid #f1f5f9; box-shadow: 0 4px 12px rgba(15, 23, 42, .04); }
+    .item-meta { min-width: 0; flex: 1; }
+    .item-meta small.cat-tag { font-weight: 700; font-size: 11px; display: inline-block; margin-bottom: 2px; }
+    .item-meta b { display: block; font-size: 15px; color: #0f172a; margin-bottom: 3px; line-height: 1.35; }
+    .item-meta small.sub { color: #64748b; font-size: 12px; display: block; line-height: 1.35; }
+    .panel { background: #fff; padding: 18px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, .05); border: 1px solid #f1f5f9; }
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .quiz-score { font-size: 12.5px; font-weight: 700; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; padding: 5px 10px; border-radius: 10px; }
+    .quiz-src { font-size: 11.5px; color: #64748b; margin-bottom: 10px; }
+    .opt { display: block; width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0; border: 1.5px solid #e2e8f0; border-radius: 12px; background: #f8fafc; color: #0f172a; font-size: 14px; line-height: 1.4; cursor: pointer; transition: background .15s, border-color .15s; }
+    .opt:hover:not(:disabled) { border-color: #2563eb; background: #eff6ff; }
+    .opt:disabled { cursor: default; }
+    .opt.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .opt.bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .q-res { margin-top: 10px; font-weight: 700; font-size: 14px; min-height: 20px; }
+    .q-summary { text-align: center; padding: 16px 8px; }
+    .q-summary h4 { font-size: 20px; color: #0f172a; margin-bottom: 8px; }
+    .q-summary p { font-size: 14px; color: #475569; margin-bottom: 16px; line-height: 1.5; }
+    .nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; display: flex; border-top: 1px solid #e2e8f0; padding: 11px 0; z-index: 50; box-shadow: 0 -4px 14px rgba(15, 23, 42, .05); }
+    .nav button { flex: 1; background: none; border: none; font-weight: 700; color: #64748b; font-size: 13px; cursor: pointer; padding: 4px 8px; }
+    .nav button.act { color: #1d4ed8; }
+    .toast { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; max-width: calc(100% - 32px); width: max-content; z-index: 120; box-shadow: 0 12px 28px rgba(0, 0, 0, .28); text-align: center; line-height: 1.4; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, .55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 150; }
+    .modal-card { background: #fff; width: 100%; max-width: 340px; border-radius: 20px; padding: 22px 20px; text-align: center; box-shadow: 0 20px 40px rgba(0, 0, 0, .25); }
+    .modal-card h4 { font-size: 17px; color: #0f172a; margin-bottom: 8px; }
+    .modal-card p { font-size: 13.5px; color: #475569; margin-bottom: 18px; line-height: 1.45; }
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions button { flex: 1; }
+    .hide { display: none !important; }
+  </style>
 </head>
 <body>
-<div class="auth" id="loginBox">
-  <div class="card-a">
-    <div class="logo-c">🎓</div>
-    <h2 style="color:#0f172a;font-size:21px;margin-bottom:3px">StudyHub Pro</h2>
-    <p style="font-size:12px;color:#64748b">100% Free • Auto Daily Notes • No OTP</p>
-    <div class="sw-box">
-      <button type="button" class="sw-btn act" id="tabS" onclick="setAuth('signup')">नया अकाउंट (Sign Up)</button>
-      <button type="button" class="sw-btn" id="tabL" onclick="setAuth('login')">लॉगिन (Login)</button>
+  <div class="auth" id="loginBox">
+    <div class="card-a">
+      <div class="logo-c">🎓</div>
+      <h2 id="authBrand" style="color:#0f172a;font-size:21px;margin-bottom:3px">StudyHub Pro</h2>
+      <p id="authSub" style="font-size:12px;color:#64748b"></p>
+      <div class="lang-bar" id="authLangBar" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="mr" onclick="setLang('mr')">मराठी</button>
+        <button type="button" class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+      </div>
+      <div class="sw-box">
+        <button type="button" class="sw-btn act" id="tabS" onclick="setAuth('signup')"></button>
+        <button type="button" class="sw-btn" id="tabL" onclick="setAuth('login')"></button>
+      </div>
+      <div class="err" id="errMsg"></div>
+      <input type="text" id="un" class="inp" autocomplete="username">
+      <input type="password" id="pw" class="inp" autocomplete="current-password">
+      <select id="cr" class="inp"></select>
+      <button type="button" class="btn" id="authBtn" style="width:100%;padding:13px;font-size:14.5px;margin-top:10px" onclick="startApp()"></button>
     </div>
-    <div class="err" id="errMsg"></div>
-    <input type="text" id="un" class="inp" placeholder="Username लिखें (जैसे: Vicky)">
-    <input type="password" id="pw" class="inp" placeholder="Password (कम से कम 4 अक्षर)">
-    <select id="cr" class="inp">
-      <option value="MPSC">🎯 MPSC / Maharashtra Bharti</option>
-      <option value="UPSC">🏛️ UPSC / Civil Services</option>
-      <option value="POLICE">🚓 Police Bharti / Talathi</option>
-      <option value="BCS">💻 SPPU: B.Sc (CS) / BCA</option>
-      <option value="BCOM">📊 SPPU: B.Com / BBA</option>
-      <option value="ENGG">⚙️ SPPU: Engineering</option>
-      <option value="SSC">🏦 SSC / Railway / Banking</option>
-    </select>
-    <button type="button" class="btn" id="authBtn" style="width:100%;padding:13px;font-size:15px;margin-top:10px" onclick="startApp()">अकाउंट बनाएं और शुरू करें ➔</button>
   </div>
-</div>
-<div class="hdr">
-  <div><b style="font-size:17px">🎓 StudyHub Pro</b><br><small id="uShow" style="color:#93c5fd">@student</small></div>
-  <div class="h-btns">
-    <button type="button" class="ic-b" onclick="alert('🔔 आज के नए स्टडी टॉपिक्स और 10 लाइव क्विज़ सवाल अपडेट हो चुके हैं!')">🔔</button>
-    <button type="button" class="ic-b" onclick="logoutApp()" title="Logout">🚪</button>
-  </div>
-</div>
-<div class="box">
-  <div id="tab1">
-    <div class="hero">
-      <h3>🔥 आज का स्मार्ट स्टडी ज़ोन</h3>
-      <p>यहाँ रोज़ाना तारीख के अनुसार नए नोट्स और लाइव क्विज़ अपने आप अपडेट होते हैं—बिल्कुल मुफ्त!</p>
+
+  <div class="hdr">
+    <div class="hdr-brand">
+      <b id="hdrBrand">🎓 StudyHub Pro</b>
+      <small id="uShow"></small>
     </div>
-    <div class="pills">
-      <button type="button" class="pill act" onclick="showCat('ALL',this)">सभी</button>
-      <button type="button" class="pill" onclick="showCat('MPSC',this)">MPSC</button>
-      <button type="button" class="pill" onclick="showCat('UPSC',this)">UPSC</button>
-      <button type="button" class="pill" onclick="showCat('POLICE',this)">Police</button>
-      <button type="button" class="pill" onclick="showCat('BCS',this)">B.Sc</button>
-      <button type="button" class="pill" onclick="showCat('BCOM',this)">B.Com</button>
-      <button type="button" class="pill" onclick="showCat('ENGG',this)">Engg</button>
-      <button type="button" class="pill" onclick="showCat('SSC',this)">SSC</button>
+    <div class="h-btns">
+      <select id="hdrLangSel" class="lang-sel" aria-label="Language" onchange="setLang(this.value)">
+        <option value="mr">मराठी</option>
+        <option value="hi">हिन्दी</option>
+        <option value="en">English</option>
+      </select>
+      <button type="button" class="ic-b" id="notifBtn" onclick="showNotif()">🔔</button>
+      <button type="button" class="ic-b" id="logoutBtn" onclick="openLogoutModal()">🚪</button>
     </div>
-    <div id="listBox"></div>
   </div>
-  <div id="tabRead" class="hide" style="background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.05)">
-    <button type="button" class="btn" style="background:#475569;margin-bottom:12px" onclick="goTab('tab1')">← वापस जाएं</button>
-    <h3 id="rT" style="color:#0f172a;margin-bottom:8px"></h3>
-    <p id="rB" style="line-height:1.7;font-size:14px;white-space:pre-line;color:#334155"></p>
+
+  <div class="box">
+    <div id="tab1">
+      <div class="hero">
+        <h3 id="heroTitle"></h3>
+        <p id="heroDesc"></p>
+      </div>
+      <div class="pills" id="pillBar"></div>
+      <div id="listBox"></div>
+    </div>
+
+    <div id="tabRead" class="panel hide">
+      <button type="button" class="btn btn-sec" id="backBtn" style="margin-bottom:14px" onclick="goTab('tab1')"></button>
+      <div id="rMeta" style="font-size:11.5px;font-weight:700;color:#1d4ed8;margin-bottom:4px"></div>
+      <h3 id="rT" style="color:#0f172a;margin-bottom:10px;font-size:18px;line-height:1.35"></h3>
+      <p id="rB" style="line-height:1.75;font-size:14.5px;white-space:pre-line;color:#334155"></p>
+      <div id="wikiBtnWrap"></div>
+    </div>
+
+    <div id="tab2" class="panel hide">
+      <div class="quiz-top">
+        <h3 id="quizTitle" style="color:#1e3a8a;font-size:17px"></h3>
+        <span class="quiz-score" id="quizScore"></span>
+      </div>
+      <div class="quiz-src" id="quizSrc"></div>
+      <div id="quizBody">
+        <p id="qQ" style="font-weight:700;margin-bottom:12px;font-size:15.5px;line-height:1.45;color:#0f172a"></p>
+        <div id="qBtns"></div>
+        <p id="qRes" class="q-res"></p>
+        <button type="button" id="nxtB" class="btn hide" style="width:100%;margin-top:12px" onclick="nxtQ()"></button>
+      </div>
+      <div id="quizDone" class="q-summary hide">
+        <h4 id="qDoneTitle"></h4>
+        <p id="qDoneDesc"></p>
+        <button type="button" id="qRestartBtn" class="btn" style="width:100%" onclick="restartQuiz()"></button>
+      </div>
+    </div>
   </div>
-  <div id="tab2" class="hide" style="background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.05)">
-    <h3 style="color:#1e3a8a;margin-bottom:10px">🏆 Daily Live Exam Quiz</h3>
-    <p id="qQ" style="font-weight:bold;margin-bottom:12px;font-size:15px"></p>
-    <div id="qBtns"></div>
-    <p id="qRes" style="margin-top:10px;font-weight:bold"></p>
-    <button type="button" id="nxtB" class="btn hide" style="width:100%;margin-top:10px" onclick="nxtQ()">अगला सवाल ➔</button>
+
+  <div class="nav">
+    <button type="button" id="navNotes" class="act" onclick="goTab('tab1')"></button>
+    <button type="button" id="navQuiz" onclick="goTab('tab2')"></button>
   </div>
-</div>
-<div class="nav">
-  <button type="button" onclick="goTab('tab1')">📚 Study Notes</button>
-  <button type="button" onclick="goTab('tab2')">🏆 Daily Quiz</button>
-</div>
-<script>
-var data = [
-  {c:'MPSC',wiki:'Maharashtra',t:'महाराष्ट्र भूगोल व प्रशासन (Core)',s:'MPSC Rajyaseva & Combine IMP',b:'1. स्थापना: 1 मई 1960 (राजधानी: मुंबई, उपराजधानी: नागपुर)\n2. सबसे ऊँचा शिखर: कळसूबाई (1646m - अहिल्यानगर)\n3. सबसे लंबी नदी: गोदावरी (दक्षिण गंगा)\n4. सबसे बड़ा जिला: अहिल्यानगर (अहमदनगर)'},
-  {c:'UPSC',wiki:'Constitution_of_India',t:'Indian Polity (भारतीय संविधान)',s:'UPSC Prelims • Laxmikanth Summary',b:'1. संविधान लागू: 26 जनवरी 1950\n2. प्रारूप समिति अध्यक्ष: डॉ. बाबासाहेब आंबेडकर\n3. मूल अधिकार: भाग 3 (अनुच्छेद 12-35)'},
-  {c:'POLICE',wiki:'Maharashtra_Police',t:'महाराष्ट्र पोलीस भरती व तलाठी विशेष',s:'पोलीस प्रशासन व सामान्य ज्ञान',b:'1. पोलीस ध्वज रंग: गडद निळा\n2. पोलीस स्मृती दिन: 21 ऑक्टोबर\n3. ग्रामपंचायत सचिव: ग्रामसेवक'},
-  {c:'BCS',wiki:'C_(programming_language)',t:'C Programming & Data Structures',s:'SPPU B.Sc CS / BCA • 8 Marks',b:'1. Flowchart: Oval, Parallelogram, Rectangle, Diamond (O-P-R-D-A)\n2. Stack: LIFO | Queue: FIFO'},
-  {c:'BCOM',wiki:'Supply_and_demand',t:'Business Economics & Accounting',s:'SPPU B.Com / BBA • Exam Booster',b:'Law of Demand: कीमत बढ़ने पर मांग कम होती है और कीमत घटने पर मांग बढ़ती है।'},
-  {c:'ENGG',wiki:'Calculus',t:'Engineering Mathematics & Physics',s:'SPPU FE Formula Sheet',b:'Leibnitz Theorem, Rolle’s Theorem, Kirchhoff’s Laws (KCL & KVL).'},
-  {c:'SSC',wiki:'Aptitude',t:'SSC, Railway & Banking Tricks',s:'CGL, CHSL, RRB & IBPS IMP',b:'Coding Trick: EJOTY = 5, 10, 15, 20, 25'}
-];
 
-var pools = {
-  'ALL': new Array('Indian history', 'Indian geography', 'General science', 'Indian economy'),
-  'MPSC': new Array('Maratha Empire', 'Geography of Maharashtra', 'Western Ghats', 'Economy of Maharashtra'),
-  'UPSC': new Array('Constitution of India', 'Fundamental rights in India', 'Indian independence movement', 'Supreme Court of India'),
-  'POLICE': new Array('Indian Penal Code', 'Maharashtra Police', 'Cybercrime in India', 'Right to Information Act'),
-  'BCS': new Array('Data structure', 'Operating system', 'Database management system', 'Computer network'),
-  'BCOM': new Array('Macroeconomics', 'Financial accounting', 'Reserve Bank of India', 'Goods and Services Tax'),
-  'ENGG': new Array('Thermodynamics', 'Fluid mechanics', 'Linear algebra', 'Digital electronics'),
-  'SSC': new Array('Solar System', 'Human body', 'Rivers of India', 'Indian Parliament')
-};
+  <div id="toastBox" class="toast hide"></div>
 
-var authMode = 'signup';
-var todayIdx = new Date().getDate();
-var curWiki = '';
-var loadedCats = {};
+  <div id="logoutModal" class="modal-bg hide" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h4 id="logoutTitle"></h4>
+      <p id="logoutDesc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-sec" id="logoutCancel" onclick="closeLogoutModal()"></button>
+        <button type="button" class="btn" id="logoutConfirm" style="background:#dc2626" onclick="confirmLogout()"></button>
+      </div>
+    </div>
+  </div>
 
-function setAuth(m){
-  authMode = m;
-  document.getElementById('errMsg').style.display = 'none';
-  document.getElementById('tabS').className = (m==='signup') ? 'sw-btn act' : 'sw-btn';
-  document.getElementById('tabL').className = (m==='login') ? 'sw-btn act' : 'sw-btn';
-  document.getElementById('cr').style.display = (m==='signup') ? 'block' : 'none';
-  document.getElementById('authBtn').innerText = (m==='signup') ? 'अकाउंट बनाएं और शुरू करें ➔' : 'लॉगिन करें ➔';
-}
+  <script>
+    var CAT_KEYS = ['ALL', 'MPSC', 'UPSC', 'POLICE', 'BCS', 'BCOM', 'ENGG', 'SSC'];
+    var COURSE_KEYS = ['MPSC', 'UPSC', 'POLICE', 'BCS', 'BCOM', 'ENGG', 'SSC'];
 
-function startApp(){
-  var u = document.getElementById('un').value.trim();
-  var p = document.getElementById('pw').value.trim();
-  var c = document.getElementById('cr').value;
-  var err = document.getElementById('errMsg');
-  if(u.length < 3 || p.length < 4){
-    err.innerText = 'Username 3+ और Password 4+ अक्षर लिखें';
-    err.style.display = 'block';
-    return;
-  }
-  var key = u.toLowerCase();
-  var users = {};
-  try { users = JSON.parse(localStorage.getItem('sh_users') || '{}'); } catch(e){}
+    var UI = {
+      mr: {
+        pageTitle: 'स्टडीहब प्रो • मोफत परीक्षा आणि विद्यापीठ अ‍ॅप',
+        brand: 'स्टडीहब प्रो',
+        authSub: '१००% मोफत • दररोज नवे नोट्स • ओटीपी नाही',
+        signupTab: 'नवीन खाते',
+        loginTab: 'लॉगिन',
+        unPlaceholder: 'युझरनेम लिहा (उदा. विकी)',
+        pwPlaceholder: 'पासवर्ड (किमान ४ अक्षरे)',
+        signupBtn: 'खाते तयार करा आणि सुरू करा ➔',
+        loginBtn: 'लॉगिन करा ➔',
+        errShort: 'युझरनेम किमान ३ आणि पासवर्ड किमान ४ अक्षरांचा असावा.',
+        errExists: 'हे युझरनेम आधीच उपलब्ध आहे. कृपया वर लॉगिन निवडा.',
+        errInvalid: 'चुकीचे युझरनेम किंवा पासवर्ड. आधी नवीन खाते तयार करा.',
+        guestLabel: 'विद्यार्थी',
+        notifTitle: 'सूचना',
+        notifMsg: 'आजचे नवे अभ्यास विषय आणि सराव प्रश्नोत्तरे अद्ययावत झाली आहेत.',
+        logoutTip: 'लॉगआउट',
+        logoutTitle: 'लॉगआउट करायचे का?',
+        logoutDesc: 'तुम्हाला तुमच्या खात्यातून बाहेर पडायचे आहे का?',
+        cancelBtn: 'रद्द करा',
+        confirmLogoutBtn: 'हो, लॉगआउट करा',
+        heroTitle: 'आजचा स्मार्ट अभ्यास विभाग',
+        heroDesc: 'येथे दररोज तारखेनुसार नवे मराठी नोट्स आणि संपूर्ण मराठी सराव प्रश्नोत्तरे उपलब्ध होतात — पूर्णपणे मोफत.',
+        readBtn: 'वाचा',
+        backBtn: '← मागे जा',
+        wikiBtn: 'संपूर्ण लेख वाचा (थेट माहिती)',
+        wikiLoading: 'माहिती लोड होत आहे...',
+        wikiErr: 'इंटरनेट जोडणी तपासा किंवा पुन्हा प्रयत्न करा.',
+        wikiEmpty: 'या विषयावर सध्या अधिक माहिती उपलब्ध नाही.',
+        autoSub: 'दररोज अद्ययावत विषय',
+        autoBadge: 'सामान्य ज्ञान',
+        autoHint: 'संपूर्ण लेख वाचण्यासाठी खालील हिरव्या बटणावर क्लिक करा.',
+        navNotes: '📚 अभ्यास नोट्स',
+        navQuiz: '🏆 दैनिक प्रश्नमंजुषा',
+        quizTitle: 'दैनिक परीक्षा प्रश्नमंजुषा',
+        quizSource: 'संपूर्ण मराठी सराव प्रश्नसंच',
+        scoreLabel: 'गुण',
+        loadingQuiz: 'नवे प्रश्न लोड होत आहेत...',
+        correctMsg: 'अचूक आणि बरोबर उत्तर!',
+        wrongMsg: 'चुकीचे उत्तर! बरोबर उत्तर हिरव्या रंगात दाखवले आहे.',
+        nextBtn: 'पुढील प्रश्न ➔',
+        finishBtn: 'निकाल पहा ➔',
+        doneTitle: 'प्रश्नमंजुषा पूर्ण झाली!',
+        doneMsg: 'तुम्ही {score} पैकी {total} प्रश्नांची अचूक उत्तरे दिली.',
+        restartBtn: 'पुन्हा सराव करा ↻',
+        cats: {
+          ALL: 'सर्व',
+          MPSC: 'एमपीएससी',
+          UPSC: 'यूपीएससी',
+          POLICE: 'पोलीस भरती',
+          BCS: 'बी.एस्सी संगणक',
+          BCOM: 'बी.कॉम',
+          ENGG: 'अभियांत्रिकी',
+          SSC: 'एसएससी व बँकिंग'
+        },
+        courses: {
+          MPSC: 'एमपीएससी / महाराष्ट्र भरती',
+          UPSC: 'यूपीएससी / नागरी सेवा',
+          POLICE: 'पोलीस भरती / तलाठी',
+          BCS: 'पुणे विद्यापीठ: बी.एस्सी संगणक / बीसीए',
+          BCOM: 'पुणे विद्यापीठ: बी.कॉम / बीबीए',
+          ENGG: 'पुणे विद्यापीठ: अभियांत्रिकी',
+          SSC: 'एसएससी / रेल्वे / बँकिंग'
+        }
+      },
+      hi: {
+        pageTitle: 'स्टडीहब प्रो • मुफ्त परीक्षा और विश्वविद्यालय ऐप',
+        brand: 'स्टडीहब प्रो',
+        authSub: '१००% मुफ्त • रोज़ाना नए नोट्स • बिना ओटीपी',
+        signupTab: 'नया अकाउंट',
+        loginTab: 'लॉगिन',
+        unPlaceholder: 'यूज़रनेम लिखें (जैसे: विकी)',
+        pwPlaceholder: 'पासवर्ड (कम से कम ४ अक्षर)',
+        signupBtn: 'अकाउंट बनाएं और शुरू करें ➔',
+        loginBtn: 'लॉगिन करें ➔',
+        errShort: 'यूज़रनेम कम से कम ३ और पासवर्ड कम से कम ४ अक्षरों का लिखें।',
+        errExists: 'यह यूज़रनेम पहले से मौजूद है। कृपया ऊपर लॉगिन चुनें।',
+        errInvalid: 'गलत यूज़रनेम या पासवर्ड। पहले नया अकाउंट बनाएं।',
+        guestLabel: 'विद्यार्थी',
+        notifTitle: 'सूचना',
+        notifMsg: 'आज के नए अध्ययन विषय और अभ्यास प्रश्न अपडेट हो चुके हैं।',
+        logoutTip: 'लॉगआउट',
+        logoutTitle: 'लॉगआउट करना चाहते हैं?',
+        logoutDesc: 'क्या आप अपने अकाउंट से बाहर निकलना चाहते हैं?',
+        cancelBtn: 'रद्द करें',
+        confirmLogoutBtn: 'हाँ, लॉगआउट करें',
+        heroTitle: 'आज का स्मार्ट स्टडी ज़ोन',
+        heroDesc: 'यहाँ रोज़ाना तारीख के अनुसार नए हिन्दी नोट्स और पूरी तरह हिन्दी अभ्यास प्रश्न मिलते हैं — बिल्कुल मुफ्त।',
+        readBtn: 'पढ़ें',
+        backBtn: '← वापस जाएं',
+        wikiBtn: 'पूरा लेख पढ़ें (लाइव नोट्स)',
+        wikiLoading: 'जानकारी लोड हो रही है...',
+        wikiErr: 'इंटरनेट कनेक्शन जांचें या फिर से कोशिश करें।',
+        wikiEmpty: 'इस विषय पर अभी अतिरिक्त जानकारी उपलब्ध नहीं है।',
+        autoSub: 'रोज़ाना अपडेट विषय',
+        autoBadge: 'सामान्य ज्ञान',
+        autoHint: 'पूरा लेख पढ़ने के लिए नीचे हरे बटन पर क्लिक करें।',
+        navNotes: '📚 स्टडी नोट्स',
+        navQuiz: '🏆 दैनिक क्विज़',
+        quizTitle: 'दैनिक परीक्षा क्विज़',
+        quizSource: 'संपूर्ण हिन्दी अभ्यास प्रश्न बैंक',
+        scoreLabel: 'अंक',
+        loadingQuiz: 'नए सवाल लोड हो रहे हैं...',
+        correctMsg: 'बिल्कुल सही जवाब!',
+        wrongMsg: 'गलत जवाब! सही उत्तर हरे रंग में दिखाया गया है।',
+        nextBtn: 'अगला सवाल ➔',
+        finishBtn: 'परिणाम देखें ➔',
+        doneTitle: 'क्विज़ पूरा हुआ!',
+        doneMsg: 'आपने {total} में से {score} सवालों के सही जवाब दिए।',
+        restartBtn: 'फिर से अभ्यास करें ↻',
+        cats: {
+          ALL: 'सभी',
+          MPSC: 'एमपीएससी',
+          UPSC: 'यूपीएससी',
+          POLICE: 'पुलिस भर्ती',
+          BCS: 'बी.एससी कंप्यूटर',
+          BCOM: 'बी.कॉम',
+          ENGG: 'इंजीनियरिंग',
+          SSC: 'एसएससी व बैंकिंग'
+        },
+        courses: {
+          MPSC: 'एमपीएससी / महाराष्ट्र भर्ती',
+          UPSC: 'यूपीएससी / सिविल सेवा',
+          POLICE: 'पुलिस भर्ती / तलाठी',
+          BCS: 'पुणे विश्वविद्यालय: बी.एससी कंप्यूटर / बीसीए',
+          BCOM: 'पुणे विश्वविद्यालय: बी.कॉम / बीबीए',
+          ENGG: 'पुणे विश्वविद्यालय: इंजीनियरिंग',
+          SSC: 'एसएससी / रेलवे / बैंकिंग'
+        }
+      },
+      en: {
+        pageTitle: 'StudyHub Pro • Free Exam & University App',
+        brand: 'StudyHub Pro',
+        authSub: '100% Free • Auto Daily Notes • No OTP',
+        signupTab: 'Sign Up',
+        loginTab: 'Login',
+        unPlaceholder: 'Enter username (e.g. Vicky)',
+        pwPlaceholder: 'Password (min 4 characters)',
+        signupBtn: 'Create Account & Start ➔',
+        loginBtn: 'Login Now ➔',
+        errShort: 'Username must be at least 3 characters and password at least 4 characters.',
+        errExists: 'This username already exists. Please switch to Login above.',
+        errInvalid: 'Invalid username or password. Please sign up first.',
+        guestLabel: 'Student',
+        notifTitle: 'Notification',
+        notifMsg: 'Today’s fresh study topics and daily quiz questions are ready.',
+        logoutTip: 'Logout',
+        logoutTitle: 'Log out now?',
+        logoutDesc: 'Are you sure you want to log out of your account?',
+        cancelBtn: 'Cancel',
+        confirmLogoutBtn: 'Yes, Log Out',
+        heroTitle: 'Today’s Smart Study Zone',
+        heroDesc: 'Fresh daily study notes and live exam practice quizzes updated automatically — completely free.',
+        readBtn: 'Read',
+        backBtn: '← Go Back',
+        wikiBtn: 'Read Full Article (Live Notes)',
+        wikiLoading: 'Loading article...',
+        wikiErr: 'Please check your internet connection and try again.',
+        wikiEmpty: 'No extra summary is available for this topic right now.',
+        autoSub: 'Daily Updated Topic',
+        autoBadge: 'General Knowledge',
+        autoHint: 'Tap the green button below to read the full summary.',
+        navNotes: '📚 Study Notes',
+        navQuiz: '🏆 Daily Quiz',
+        quizTitle: 'Daily Live Exam Quiz',
+        quizSource: 'Full English Exam Practice Bank',
+        scoreLabel: 'Score',
+        loadingQuiz: 'Loading 10 new questions...',
+        correctMsg: 'Correct answer!',
+        wrongMsg: 'Wrong answer! The correct option is highlighted in green.',
+        nextBtn: 'Next Question ➔',
+        finishBtn: 'View Score ➔',
+        doneTitle: 'Quiz Complete!',
+        doneMsg: 'You answered {score} out of {total} questions correctly.',
+        restartBtn: 'Start New Quiz ↻',
+        cats: {
+          ALL: 'All',
+          MPSC: 'MPSC',
+          UPSC: 'UPSC',
+          POLICE: 'Police',
+          BCS: 'B.Sc CS',
+          BCOM: 'B.Com',
+          ENGG: 'Engineering',
+          SSC: 'SSC & Bank'
+        },
+        courses: {
+          MPSC: 'MPSC / Maharashtra Exams',
+          UPSC: 'UPSC / Civil Services',
+          POLICE: 'Police Bharti / Talathi',
+          BCS: 'SPPU: B.Sc (CS) / BCA',
+          BCOM: 'SPPU: B.Com / BBA',
+          ENGG: 'SPPU: Engineering',
+          SSC: 'SSC / Railway / Banking'
+        }
+      }
+    };
 
-  if(authMode === 'signup'){
-    if(users[key]){
-      err.innerText = 'यह Username पहले से है! ऊपर Login पर क्लिक करें।';
-      err.style.display = 'block';
-      return;
+    var NOTES = {
+      mr: [
+        { id: 'mpsc1', c: 'MPSC', wiki: 'महाराष्ट्र', t: 'महाराष्ट्राचा भूगोल व प्रशासन', s: 'राज्यसेवा व संयुक्त परीक्षा महत्त्वाचे', b: '१. स्थापना: १ मे १९६० (राजधानी: मुंबई, उपराजधानी: नागपूर)\n२. सर्वात उंच शिखर: कळसूबाई (१६४६ मीटर - अहिल्यानगर)\n३. सर्वात लांब नदी: गोदावरी (दक्षिण गंगा)\n४. क्षेत्रफळाने सर्वात मोठा जिल्हा: अहिल्यानगर\n५. प्रमुख पर्वतरांग: सह्याद्री (पश्चिम घाट)\n६. महाराष्ट्र विधानसभेतील एकूण जागा: २८८' },
+        { id: 'mpsc2', c: 'MPSC', wiki: 'मराठा_साम्राज्य', t: 'मराठा साम्राज्य व स्वराज्य स्थापना', s: 'इतिहास विभाग • अत्यंत उपयुक्त', b: '१. छत्रपती शिवाजी महाराजांचा जन्म: १९ फेब्रुवारी १६३० (शिवनेरी किल्ला)\n२. राज्याभिषेक: ६ जून १६७४ (रायगड किल्ला)\n३. अष्टप्रधान मंडळ: स्वराज्याच्या सुव्यवस्थेसाठी आठ प्रमुख मंत्री नेमले गेले.\n४. प्रमुख किल्ले: रायगड, राजगड, प्रतापगड, सिंधुदुर्ग, सिंहगड.' },
+        { id: 'upsc1', c: 'UPSC', wiki: 'भारतीय_संविधान', t: 'भारतीय राज्यघटना व मूलभूत हक्क', s: 'पूर्व परीक्षा • सारांश टिपणे', b: '१. संविधान लागू: २६ जानेवारी १९५०\n२. मसुदा समितीचे अध्यक्ष: डॉ. बाबासाहेब आंबेडकर\n३. मूलभूत हक्क: भाग ३ (कलम १२ ते ३५)\n४. मार्गदर्शक तत्त्वे: भाग ४ (कलम ३६ ते ५१)\n५. मूलभूत कर्तव्ये: भाग ४अ (कलम ५१अ)\n६. संविधानाचा आत्मा (कलम ३२): घटनात्मक उपाययोजनांचा हक्क.' },
+        { id: 'upsc2', c: 'UPSC', wiki: 'भारतीय_अर्थव्यवस्था', t: 'भारतीय अर्थव्यवस्था व रिझर्व्ह बँक', s: 'अर्थशास्त्र मूलभूत संकल्पना', b: '१. भारतीय रिझर्व्ह बँकेची स्थापना: १ एप्रिल १९३५\n२. राष्ट्रीयीकरण: १ जानेवारी १९४९\n३. मुख्य कार्य: चलन नियंत्रण, रेपो दर व बँकांवर देखरेख.\n४. वित्तीय धोरण केंद्र सरकार ठरवते, तर पतधोरण रिझर्व्ह बँक राबवते.' },
+        { id: 'pol1', c: 'POLICE', wiki: 'महाराष्ट्र_पोलीस', t: 'महाराष्ट्र पोलीस प्रशासन व सामान्य ज्ञान', s: 'पोलीस भरती व तलाठी विशेष', b: '१. महाराष्ट्र पोलीस ध्वजाचा रंग: गडद निळा\n२. पोलीस स्मृती दिन: २१ ऑक्टोबर\n३. ब्रीदवाक्य: सद्रक्षणाय खलनिग्रहणाय\n४. ग्रामपंचायतीचे सचिव: ग्रामसेवक\n५. जिल्ह्याचा प्रमुख प्रशासकीय अधिकारी: जिल्हाधिकारी\n६. पोलीस खात्याचे सर्वोच्च पद: पोलीस महासंचालक.' },
+        { id: 'pol2', c: 'POLICE', wiki: 'माहितीचा_अधिकार_अधिनियम', t: 'महत्त्वाचे कायदे व माहितीचा अधिकार', s: 'कायदा व सुव्यवस्था सारांश', b: '१. माहितीचा अधिकार कायदा लागू: १२ ऑक्टोबर २००५\n२. सर्वसाधारण माहिती देण्याची मुदत: ३० दिवस\n३. जीविताशी संबंधित माहितीची मुदत: ४८ तास\n४. सायबर गुन्ह्यांसाठी मुख्य कायदा: माहिती तंत्रज्ञान कायदा २०००.' },
+        { id: 'bcs1', c: 'BCS', wiki: 'माहिती_रचना', t: 'संगणक प्रोग्रामिंग व डेटा स्ट्रक्चर', s: 'बी.एस्सी संगणक / बीसीए • ८ गुण', b: '१. फ्लोचार्ट आकृत्या: सुरुवात/शेवट (लंबगोल), इनपुट/आउटपुट (समांतरभुज), प्रक्रिया (आयत), निर्णय (समभुज चौकोन).\n२. स्टॅक: जो शेवटी जातो तो प्रथम बाहेर येतो.\n३. क्यू: जो प्रथम जातो तो प्रथम बाहेर येतो.\n४. लिंक्ड लिस्ट व ट्री या गतिमान माहिती रचना आहेत.' },
+        { id: 'bcs2', c: 'BCS', wiki: 'ऑपरेटिंग_सिस्टम', t: 'ऑपरेटिंग सिस्टम व डेटाबेस मूलतत्त्वे', s: 'सेमिस्टर परीक्षेसाठी उपयुक्त', b: '१. ऑपरेटिंग सिस्टमची मुख्य कार्ये: मेमरी व्यवस्थापन, प्रोसेस नियंत्रण, फाईल व्यवस्था व सुरक्षा.\n२. प्राथमिक की: प्रत्येक नोंदीची वेगळी व अद्वितीय ओळख करून देते.\n३. नॉर्मलायझेशन: डेटाबेसमधील माहितीची पुनरावृत्ती कमी करण्यासाठी वापरतात.' },
+        { id: 'bcom1', c: 'BCOM', wiki: 'मागणीचा_नियम', t: 'व्यावसायिक अर्थशास्त्र व मागणीचा नियम', s: 'बी.कॉम / बीबीए • परीक्षा तयारी', b: '१. मागणीचा नियम: इतर परिस्थिती कायम असताना किंमत वाढल्यास मागणी कमी होते आणि किंमत कमी झाल्यास मागणी वाढते.\n२. पुरवठ्याचा नियम: किंमत वाढल्यास विक्रेता जास्त पुरवठा करतो.\n३. समतोल किंमत: जिथे मागणी आणि पुरवठा समान होतात.' },
+        { id: 'bcom2', c: 'BCOM', wiki: 'लेखांकन', t: 'वित्तीय लेखांकन व दुहेरी नोंद पद्धत', s: 'मुख्य लेखासूत्रे', b: '१. मूलभूत समीकरण: मालमत्ता = भांडवल + देयता.\n२. प्रत्येक व्यवहाराच्या दोन नोंदी होतात: एक नावे आणि एक जमा.\n३. ताळेबंद हा व्यवसायाची विशिष्ट दिवशीची आर्थिक स्थिती दर्शवतो.' },
+        { id: 'engg1', c: 'ENGG', wiki: 'कलनशास्त्र', t: 'अभियांत्रिकी गणित व कलनशास्त्र', s: 'प्रथम वर्ष सूत्रसंच', b: '१. डेरिव्हेटिव्ह हे बदलाचा तात्कालिक दर दर्शवते.\n२. इंटिग्रेशनचा उपयोग वक्राखालील क्षेत्रफळ काढण्यासाठी होतो.\n३. महत्त्वाची प्रमेये: लेब्निझ प्रमेय, रोल्स प्रमेय व मीन व्हॅल्यू प्रमेय.' },
+        { id: 'engg2', c: 'ENGG', wiki: 'भौतिकशास्त्र', t: 'मूलभूत विद्युत नियम व भौतिकशास्त्र', s: 'महत्त्वाचे नियम व तत्त्वे', b: '१. किर्चॉफचा विद्युत प्रवाह नियम: विद्युत प्रभाराच्या संरक्षणावर आधारित आहे.\n२. किर्चॉफचा दाब नियम: ऊर्जेच्या संरक्षणावर आधारित आहे.\n३. ओहमचा नियम: स्थिर तापमानाला विद्युतदाब हा विद्युतप्रवाहाच्या समप्रमाणात असतो.' },
+        { id: 'ssc1', c: 'SSC', wiki: 'सूर्यमाला', t: 'सामान्य विज्ञान व सूर्यमाला', s: 'एसएससी, रेल्वे व बँकिंग विशेष', b: '१. सूर्याच्या सर्वात जवळचा ग्रह: बुध.\n२. लाल ग्रह म्हणून ओळखला जाणारा ग्रह: मंगळ.\n३. सर्वात मोठा ग्रह: गुरू.\n४. पृथ्वीचा नैसर्गिक उपग्रह: चंद्र.' },
+        { id: 'ssc2', c: 'SSC', wiki: 'गणित', t: 'बौद्धिक चाचणी व संख्या सूत्रे', s: 'जलद गणिती युक्त्या', b: '१. वर्णमाला क्रमांक लक्षात ठेवण्याची युक्ती: पाचच्या पटीतील अक्षरे (पाचवे, दहावे, पंधरावे, विसावे, पंचविसावे) क्रमशः लक्षात ठेवा.\n२. सरासरी = सर्व संख्यांची बेरीज ÷ एकूण संख्या.\n३. वेग = अंतर ÷ वेळ.' }
+      ],
+      hi: [
+        { id: 'mpsc1', c: 'MPSC', wiki: 'महाराष्ट्र', t: 'महाराष्ट्र का भूगोल व प्रशासन', s: 'राज्यसेवा व संयुक्त परीक्षा महत्वपूर्ण', b: '१. स्थापना: १ मई १९६० (राजधानी: मुंबई, उपराजधानी: नागपुर)\n२. सबसे ऊँचा शिखर: कलसूबाई (१६४६ मीटर - अहिल्यानगर)\n३. सबसे लंबी नदी: गोदावरी (दक्षिण गंगा)\n४. क्षेत्रफल में सबसे बड़ा जिला: अहिल्यानगर\n५. प्रमुख पर्वत श्रेणी: सह्याद्रि (पश्चिमी घाट)\n६. महाराष्ट्र विधानसभा में कुल सीटें: २८८' },
+        { id: 'mpsc2', c: 'MPSC', wiki: 'मराठा_साम्राज्य', t: 'मराठा साम्राज्य व स्वराज्य स्थापना', s: 'इतिहास खंड • अत्यंत उपयोगी', b: '१. छत्रपति शिवाजी महाराज का जन्म: १९ फरवरी १६३० (शिवनेरी किला)\n२. राज्याभिषेक: ६ जून १६७४ (रायगढ़ किला)\n३. अष्टप्रधान मंडल: राज्य प्रशासन के लिए आठ प्रमुख मंत्रियों की परिषद।\n४. प्रमुख किले: रायगढ़, राजगढ़, प्रतापगढ़, सिंधुदुर्ग, सिंहगढ़।' },
+        { id: 'upsc1', c: 'UPSC', wiki: 'भारत_का_संविधान', t: 'भारतीय संविधान व मौलिक अधिकार', s: 'प्रारंभिक परीक्षा • सारांश नोट्स', b: '१. संविधान लागू: २६ जनवरी १९५०\n२. प्रारूप समिति अध्यक्ष: डॉ. भीमराव आंबेडकर\n३. मौलिक अधिकार: भाग ३ (अनुच्छेद १२ से ३५)\n४. नीति निदेशक तत्व: भाग ४ (अनुच्छेद ३६ से ५१)\n५. मौलिक कर्तव्य: भाग ४क (अनुच्छेद ५१क)\n६. संवैधानिक उपचारों का अधिकार: अनुच्छेद ३२।' },
+        { id: 'upsc2', c: 'UPSC', wiki: 'भारतीय_अर्थव्यवस्था', t: 'भारतीय अर्थव्यवस्था व रिज़र्व बैंक', s: 'अर्थशास्त्र मूलभूत अवधारणाएं', b: '१. भारतीय रिज़र्व बैंक की स्थापना: १ अप्रैल १९३५\n२. राष्ट्रीयकरण: १ जनवरी १९४९\n३. मुख्य कार्य: मुद्रा नियंत्रण, रेपो दर तय करना और बैंकों का नियमन।\n४. राजकोषीय नीति सरकार बनाती है, जबकि मौद्रिक नीति रिज़र्व बैंक चलाता है।' },
+        { id: 'pol1', c: 'POLICE', wiki: 'महाराष्ट्र_पुलिस', t: 'महाराष्ट्र पुलिस प्रशासन व सामान्य ज्ञान', s: 'पुलिस भर्ती व तलाठी विशेष', b: '१. महाराष्ट्र पुलिस ध्वज का रंग: गहरा नीला\n२. पुलिस स्मृति दिवस: २१ अक्टूबर\n३. आदर्श वाक्य: सद्रक्षणाय खलनिग्रहणाय\n४. ग्राम पंचायत का सचिव: ग्रामसेवक\n५. जिले का प्रमुख प्रशासनिक अधिकारी: जिलाधिकारी\n६. पुलिस विभाग का सर्वोच्च पद: पुलिस महानिदेशक।' },
+        { id: 'pol2', c: 'POLICE', wiki: 'सूचना_का_अधिकार_अधिनियम', t: 'प्रमुख कानून व सूचना का अधिकार', s: 'कानून एवं व्यवस्था सारांश', b: '१. सूचना का अधिकार अधिनियम लागू: १२ अक्टूबर २००५\n२. सामान्य सूचना देने की अवधि: ३० दिन\n३. जीवन व स्वतंत्रता से जुड़ी सूचना की अवधि: ४८ घंटे\n४. साइबर अपराध हेतु मुख्य कानून: सूचना प्रौद्योगिकी अधिनियम २०००।' },
+        { id: 'bcs1', c: 'BCS', wiki: 'डेटा_संरचना', t: 'कंप्यूटर प्रोग्रामिंग व डेटा स्ट्रक्चर', s: 'बी.एससी कंप्यूटर / बीसीए • ८ अंक', b: '१. फ्लोचार्ट चिन्ह: प्रारंभ/अंत (अंडाकार), इनपुट/आउटपुट (समांतर चतुर्भुज), प्रक्रिया (आयत), निर्णय (समचतुर्भुज)।\n२. स्टैक: जो अंत में आता है वही सबसे पहले बाहर निकलता है।\n३. क्यू: जो पहले आता है वही पहले बाहर निकलता है।\n४. लिंक्ड लिस्ट और ट्री गतिशील डेटा संरचनाएं हैं।' },
+        { id: 'bcs2', c: 'BCS', wiki: 'प्रचालन_तन्त्र', t: 'ऑपरेटिंग सिस्टम व डेटाबेस मूल बातें', s: 'सेमेस्टर परीक्षा के लिए उपयोगी', b: '१. ऑपरेटिंग सिस्टम के प्रमुख कार्य: मेमोरी प्रबंधन, प्रोसेस नियंत्रण, फ़ाइल व्यवस्था और सुरक्षा।\n२. प्राथमिक कुंजी: तालिका के प्रत्येक रिकॉर्ड को विशिष्ट रूप से पहचानती है।\n३. नॉर्मलाइज़ेशन: डेटाबेस में दोहराव कम करने के लिए उपयोग किया जाता है।' },
+        { id: 'bcom1', c: 'BCOM', wiki: 'माँग_का_नियम', t: 'व्यावसायिक अर्थशास्त्र व मांग का नियम', s: 'बी.कॉम / बीबीए • परीक्षा बूस्टर', b: '१. मांग का नियम: अन्य बातें समान रहने पर कीमत बढ़ने पर मांग कम होती है और कीमत घटने पर मांग बढ़ती है।\n२. पूर्ति का नियम: कीमत बढ़ने पर विक्रेता अधिक आपूर्ति करता है।\n३. संतुलन कीमत: वह बिंदु जहां मांग और पूर्ति बराबर होते हैं।' },
+        { id: 'bcom2', c: 'BCOM', wiki: 'लेखाशास्त्र', t: 'वित्तीय लेखांकन व दोहरा लेखा प्रणाली', s: 'मुख्य लेखा सूत्र', b: '१. मूल समीकरण: संपत्ति = पूंजी + दायित्व।\n२. प्रत्येक लेन-देन की दो प्रविष्टियां होती हैं: एक नामे और एक जमा।\n३. तुलन-पत्र किसी निश्चित तिथि पर व्यवसाय की आर्थिक स्थिति दर्शाता है।' },
+        { id: 'engg1', c: 'ENGG', wiki: 'कलन', t: 'इंजीनियरिंग गणित व कलनशास्त्र', s: 'प्रथम वर्ष सूत्र संग्रह', b: '१. अवकलज परिवर्तन की तात्कालिक दर दर्शाता है।\n२. समाकलन का उपयोग वक्र के नीचे का क्षेत्रफल निकालने में होता है।\n३. मुख्य प्रमेय: लेब्निज़ प्रमेय, रोल प्रमेय और माध्य मान प्रमेय।' },
+        { id: 'engg2', c: 'ENGG', wiki: 'भौतिक_विज्ञान', t: 'मूल विद्युत नियम व भौतिक विज्ञान', s: 'महत्वपूर्ण नियम व सिद्धांत', b: '१. किरचॉफ का धारा नियम: विद्युत आवेश के संरक्षण पर आधारित है।\n२. किरचॉफ का वोल्टता नियम: ऊर्जा के संरक्षण पर आधारित है।\n३. ओम का नियम: स्थिर तापमान पर वोल्टेज धारा के समानुपाती होता है।' },
+        { id: 'ssc1', c: 'SSC', wiki: 'सौर_मण्डल', t: 'सामान्य विज्ञान व सौरमंडल', s: 'एसएससी, रेलवे व बैंकिंग विशेष', b: '१. सूर्य के सबसे नजदीक ग्रह: बुध।\n२. लाल ग्रह के नाम से प्रसिद्ध ग्रह: मंगल।\n३. सौरमंडल का सबसे बड़ा ग्रह: बृहस्पति।\n४. पृथ्वी का प्राकृतिक उपग्रह: चंद्रमा।' },
+        { id: 'ssc2', c: 'SSC', wiki: 'गणित', t: 'तर्कशक्ति व तेज़ गणना सूत्र', s: 'महत्वपूर्ण शॉर्टकट ट्रिक्स', b: '१. वर्णमाला के क्रम याद करने हेतु पांच के गुणज (पांचवां, दसवां, पंद्रहवां, बीसवां, पच्चीसवां) अक्षर याद रखें।\n२. औसत = सभी संख्याओं का योग ÷ कुल संख्या।\n३. चाल = दूरी ÷ समय।' }
+      ],
+      en: [
+        { id: 'mpsc1', c: 'MPSC', wiki: 'Maharashtra', t: 'Maharashtra Geography & Administration', s: 'MPSC Rajyaseva & Combine Essentials', b: '1. Formed: 1 May 1960 (Capital: Mumbai, Second Capital: Nagpur)\n2. Highest Peak: Kalsubai (1646 m, Ahilyanagar)\n3. Longest River: Godavari (Dakshin Ganga)\n4. Largest District by Area: Ahilyanagar\n5. Major Mountain Range: Sahyadri (Western Ghats)\n6. Total Legislative Assembly Seats: 288' },
+        { id: 'mpsc2', c: 'MPSC', wiki: 'Maratha_Empire', t: 'Maratha Empire & Swarajya', s: 'History Section • High Yield', b: '1. Birth of Chhatrapati Shivaji Maharaj: 19 February 1630 (Shivneri Fort)\n2. Coronation: 6 June 1674 (Raigad Fort)\n3. Ashtapradhan Mandal: Council of eight ministers for administration.\n4. Key Forts: Raigad, Rajgad, Pratapgad, Sindhudurg, Sinhagad.' },
+        { id: 'upsc1', c: 'UPSC', wiki: 'Constitution_of_India', t: 'Indian Polity & Fundamental Rights', s: 'UPSC Prelims • Summary Notes', b: '1. Came into effect: 26 January 1950\n2. Drafting Committee Chairman: Dr. B. R. Ambedkar\n3. Fundamental Rights: Part 3 (Articles 12 to 35)\n4. Directive Principles: Part 4 (Articles 36 to 51)\n5. Fundamental Duties: Part 4A (Article 51A)\n6. Right to Constitutional Remedies: Article 32.' },
+        { id: 'upsc2', c: 'UPSC', wiki: 'Reserve_Bank_of_India', t: 'Indian Economy & Reserve Bank', s: 'Core Economic Concepts', b: '1. Established: 1 April 1935\n2. Nationalized: 1 January 1949\n3. Main Functions: Currency regulation, repo rate control, and banking supervision.\n4. Fiscal policy is set by the Government; monetary policy is managed by the RBI.' },
+        { id: 'pol1', c: 'POLICE', wiki: 'Maharashtra_Police', t: 'Maharashtra Police Administration & GK', s: 'Police Bharti & Talathi Special', b: '1. Maharashtra Police Flag Color: Dark Blue\n2. Police Commemoration Day: 21 October\n3. Motto: Protection of the Good, Destruction of the Wicked\n4. Secretary of Gram Panchayat: Gramsevak\n5. Chief Administrative Officer of a District: District Collector\n6. Highest Police Rank in State: Director General of Police.' },
+        { id: 'pol2', c: 'POLICE', wiki: 'Right_to_Information_Act,_2005', t: 'Important Laws & Right to Information', s: 'Law & Order Summary', b: '1. RTI Act enforced: 12 October 2005\n2. Standard time limit to provide information: 30 days\n3. Life or liberty related information limit: 48 hours\n4. Primary law for cybercrime: Information Technology Act, 2000.' },
+        { id: 'bcs1', c: 'BCS', wiki: 'Data_structure', t: 'C Programming & Data Structures', s: 'SPPU B.Sc CS / BCA • 8 Marks', b: '1. Flowchart Symbols: Oval (Start/End), Parallelogram (Input/Output), Rectangle (Process), Diamond (Decision).\n2. Stack: LIFO (Last In, First Out).\n3. Queue: FIFO (First In, First Out).\n4. Linked Lists and Trees are dynamic data structures.' },
+        { id: 'bcs2', c: 'BCS', wiki: 'Operating_system', t: 'Operating Systems & DBMS Basics', s: 'Semester Exam Quick Review', b: '1. Core OS Functions: Memory management, process scheduling, file system, and security.\n2. Primary Key: Uniquely identifies every row in a database table.\n3. Normalization: Reduces data redundancy and improves integrity.' },
+        { id: 'bcom1', c: 'BCOM', wiki: 'Supply_and_demand', t: 'Business Economics & Law of Demand', s: 'SPPU B.Com / BBA • Exam Booster', b: '1. Law of Demand: Other factors constant, higher price leads to lower demand, and lower price increases demand.\n2. Law of Supply: Higher price encourages sellers to supply more.\n3. Equilibrium Price: The point where demand equals supply.' },
+        { id: 'bcom2', c: 'BCOM', wiki: 'Financial_accounting', t: 'Financial Accounting & Double Entry', s: 'Core Accounting Equations', b: '1. Accounting Equation: Assets = Capital + Liabilities.\n2. Every transaction has two equal entries: one Debit and one Credit.\n3. Balance Sheet shows the financial position on a specific date.' },
+        { id: 'engg1', c: 'ENGG', wiki: 'Calculus', t: 'Engineering Mathematics & Calculus', s: 'SPPU FE Formula Sheet', b: '1. Derivative measures the instantaneous rate of change.\n2. Integration calculates the area under a curve.\n3. Key Theorems: Leibnitz Theorem, Rolle’s Theorem, and Mean Value Theorem.' },
+        { id: 'engg2', c: 'ENGG', wiki: 'Kirchhoff%27s_circuit_laws', t: 'Basic Electrical Laws & Physics', s: 'Essential Laws & Formulas', b: '1. Kirchhoff’s Current Law (KCL): Based on conservation of electric charge.\n2. Kirchhoff’s Voltage Law (KVL): Based on conservation of energy.\n3. Ohm’s Law: At constant temperature, voltage is directly proportional to current.' },
+        { id: 'ssc1', c: 'SSC', wiki: 'Solar_System', t: 'General Science & Solar System', s: 'SSC, Railway & Banking Special', b: '1. Closest planet to the Sun: Mercury.\n2. Planet known as the Red Planet: Mars.\n3. Largest planet in the Solar System: Jupiter.\n4. Earth’s natural satellite: The Moon.' },
+        { id: 'ssc2', c: 'SSC', wiki: 'Aptitude', t: 'Aptitude & Reasoning Shortcuts', s: 'Fast Calculation Tricks', b: '1. Alphabet Coding Trick: EJOTY = 5, 10, 15, 20, 25.\n2. Average = Sum of all values ÷ Total number of values.\n3. Speed = Distance ÷ Time.' }
+      ]
+    };
+
+    var WIKI_POOLS = {
+      mr: {
+        ALL: ['भारताचा इतिहास', 'भारताचा भूगोल', 'सामान्य विज्ञान', 'भारतीय अर्थव्यवस्था'],
+        MPSC: ['मराठा साम्राज्य', 'महाराष्ट्र', 'सह्याद्री', 'गोदावरी नदी'],
+        UPSC: ['भारतीय संविधान', 'मौलिक हक्क', 'भारतीय स्वातंत्र्यलढा', 'भारताचे सर्वोच्च न्यायालय'],
+        POLICE: ['महाराष्ट्र पोलीस', 'माहितीचा अधिकार अधिनियम', 'भारतीय दंड संहिता', 'सायबर गुन्हे'],
+        BCS: ['संगणक', 'ऑपरेटिंग सिस्टम', 'माहिती रचना', 'संगणक जाळे'],
+        BCOM: ['अर्थशास्त्र', 'लेखांकन', 'भारतीय रिझर्व्ह बँक', 'वस्तू व सेवा कर'],
+        ENGG: ['ऊष्मागतिकी', 'भौतिकशास्त्र', 'कलनशास्त्र', 'विद्युत प्रवाह'],
+        SSC: ['सूर्यमाला', 'मानवी शरीर', 'भारतातील नद्या', 'भारतीय संसद']
+      },
+      hi: {
+        ALL: ['भारत का इतिहास', 'भारत का भूगोल', 'सामान्य विज्ञान', 'भारतीय अर्थव्यवस्था'],
+        MPSC: ['मराठा साम्राज्य', 'महाराष्ट्र', 'पश्चिमी घाट', 'गोदावरी नदी'],
+        UPSC: ['भारत का संविधान', 'मौलिक अधिकार', 'भारतीय स्वतंत्रता आंदोलन', 'भारत का सर्वोच्च न्यायालय'],
+        POLICE: ['महाराष्ट्र पुलिस', 'सूचना का अधिकार अधिनियम', 'भारतीय दंड संहिता', 'साइबर अपराध'],
+        BCS: ['कंप्यूटर', 'प्रचालन तन्त्र', 'डेटा संरचना', 'डेटाबेस प्रबंधन प्रणाली'],
+        BCOM: ['समष्टि अर्थशास्त्र', 'लेखाशास्त्र', 'भारतीय रिज़र्व बैंक', 'वस्तु एवं सेवा कर'],
+        ENGG: ['ऊष्मागतिकी', 'द्रव यांत्रिकी', 'रैखिक बीजगणित', 'अंकीय इलेक्ट्रॉनिकी'],
+        SSC: ['सौर मण्डल', 'मानव शरीर', 'भारत की नदियाँ', 'भारतीय संसद']
+      },
+      en: {
+        ALL: ['Indian history', 'Indian geography', 'General science', 'Indian economy'],
+        MPSC: ['Maratha Empire', 'Geography of Maharashtra', 'Western Ghats', 'Economy of Maharashtra'],
+        UPSC: ['Constitution of India', 'Fundamental rights in India', 'Indian independence movement', 'Supreme Court of India'],
+        POLICE: ['Indian Penal Code', 'Maharashtra Police', 'Cybercrime in India', 'Right to Information Act'],
+        BCS: ['Data structure', 'Operating system', 'Database management system', 'Computer network'],
+        BCOM: ['Macroeconomics', 'Financial accounting', 'Reserve Bank of India', 'Goods and Services Tax'],
+        ENGG: ['Thermodynamics', 'Fluid mechanics', 'Linear algebra', 'Digital electronics'],
+        SSC: ['Solar System', 'Human body', 'Rivers of India', 'Indian Parliament']
+      }
+    };
+
+    var QUIZ_BANKS = {
+      mr: [
+        { q: 'महाराष्ट्रातील सर्वात उंच शिखर कोणते आहे?', o: ['कळसूबाई', 'साल्हेर', 'महाबळेश्वर', 'हरिश्चंद्रगड'], a: 0 },
+        { q: 'सावित्रीबाई फुले पुणे विद्यापीठाची स्थापना कोणत्या वर्षी झाली?', o: ['१९४९', '१९५५', '१९६०', '१९५२'], a: 0 },
+        { q: 'दक्षिण गंगा म्हणून ओळखली जाणारी महाराष्ट्रातील सर्वात लांब नदी कोणती?', o: ['कृष्णा', 'गोदावरी', 'तापी', 'भीमा'], a: 1 },
+        { q: 'महाराष्ट्र राज्याची स्थापना कधी झाली?', o: ['१५ ऑगस्ट १९४७', '२६ जानेवारी १९५०', '१ मे १९६०', '२ ऑक्टोबर १९५९'], a: 2 },
+        { q: 'भारतीय संविधानाच्या मसुदा समितीचे अध्यक्ष कोण होते?', o: ['डॉ. बाबासाहेब आंबेडकर', 'डॉ. राजेंद्र प्रसाद', 'जवाहरलाल नेहरू', 'वल्लभभाई पटेल'], a: 0 },
+        { q: 'भारतीय संविधान कोणत्या तारखेपासून लागू झाले?', o: ['१५ ऑगस्ट १९४७', '२६ जानेवारी १९५०', '२६ नोव्हेंबर १९४९', '१ मे १९६०'], a: 1 },
+        { q: 'मूलभूत हक्क भारतीय संविधानाच्या कोणत्या भागात आहेत?', o: ['भाग १', 'भाग २', 'भाग ३', 'भाग ४'], a: 2 },
+        { q: 'महाराष्ट्र पोलीस ध्वजाचा रंग कोणता आहे?', o: ['गडद निळा', 'लाल', 'हिरवा', 'पिवळा'], a: 0 },
+        { q: 'भारतात पोलीस स्मृती दिन कधी साजरा केला जातो?', o: ['१५ जानेवारी', '२१ ऑक्टोबर', '२ ऑक्टोबर', '१० डिसेंबर'], a: 1 },
+        { q: 'ग्रामपंचायतीचे सचिव म्हणून कोण काम पाहतो?', o: ['सरपंच', 'तलाठी', 'ग्रामसेवक', 'पोलीस पाटील'], a: 2 },
+        { q: 'संगणक विज्ञानात स्टॅक डेटा स्ट्रक्चर कोणत्या तत्त्वावर कार्य करतो?', o: ['शेवटी आलेले प्रथम बाहेर', 'प्रथम आलेले प्रथम बाहेर', 'यादृच्छिक निवड', 'दुहेरी क्रमवारी'], a: 0 },
+        { q: 'क्यू डेटा स्ट्रक्चर कोणत्या तत्त्वावर कार्य करतो?', o: ['शेवटी आलेले प्रथम बाहेर', 'प्रथम आलेले प्रथम बाहेर', 'उलट क्रमवारी', 'यापैकी नाही'], a: 1 },
+        { q: 'मागणीच्या नियमानुसार वस्तूची किंमत वाढल्यास मागणीवर काय परिणाम होतो?', o: ['मागणी कमी होते', 'मागणी वाढते', 'मागणी स्थिर राहते', 'मागणी दुप्पट होते'], a: 0 },
+        { q: 'भारतातील पतधोरण नियंत्रित करणारी मध्यवर्ती बँक कोणती?', o: ['भारतीय स्टेट बँक', 'बँक ऑफ महाराष्ट्र', 'भारतीय रिझर्व्ह बँक', 'नाबार्ड'], a: 2 },
+        { q: 'किर्चॉफचा विद्युत प्रवाह नियम कोणत्या संरक्षणावर आधारित आहे?', o: ['ऊर्जा संरक्षण', 'विद्युत प्रभार संरक्षण', 'वस्तुमान संरक्षण', 'गती संरक्षण'], a: 1 },
+        { q: 'सूर्यमालेतील कोणता ग्रह लाल ग्रह म्हणून ओळखला जातो?', o: ['मंगळ', 'शुक्र', 'बुध', 'शनी'], a: 0 },
+        { q: 'सूर्याच्या सर्वात जवळचा ग्रह कोणता आहे?', o: ['शुक्र', 'मंगळ', 'बुध', 'पृथ्वी'], a: 2 },
+        { q: 'क्षेत्रफळाच्या दृष्टीने महाराष्ट्रातील सर्वात मोठा जिल्हा कोणता?', o: ['पुणे', 'अहिल्यानगर', 'नागपूर', 'नाशिक'], a: 1 }
+      ],
+      hi: [
+        { q: 'महाराष्ट्र का सबसे ऊँचा शिखर कौन-सा है?', o: ['कलसूबाई', 'साल्हेर', 'महाबलेश्वर', 'हरिश्चंद्रगढ़'], a: 0 },
+        { q: 'सावित्रीबाई फुले पुणे विश्वविद्यालय की स्थापना किस वर्ष हुई थी?', o: ['१९४९', '१९५५', '१९६०', '१९५२'], a: 0 },
+        { q: 'दक्षिण गंगा के नाम से जानी जाने वाली महाराष्ट्र की सबसे लंबी नदी कौन-सी है?', o: ['कृष्णा', 'गोदावरी', 'तापी', 'भीमा'], a: 1 },
+        { q: 'महाराष्ट्र राज्य की स्थापना कब हुई थी?', o: ['१५ अगस्त १९४७', '२६ जनवरी १९५०', '१ मई १९६०', '२ अक्टूबर १९५९'], a: 2 },
+        { q: 'भारतीय संविधान की प्रारूप समिति के अध्यक्ष कौन थे?', o: ['डॉ. भीमराव आंबेडकर', 'डॉ. राजेंद्र प्रसाद', 'जवाहरलाल नेहरू', 'वल्लभभाई पटेल'], a: 0 },
+        { q: 'भारत का संविधान किस तारीख से लागू हुआ था?', o: ['१५ अगस्त १९४७', '२६ जनवरी १९५०', '२६ नवंबर १९४९', '१ मई १९६०'], a: 1 },
+        { q: 'मौलिक अधिकार भारतीय संविधान के किस भाग में शामिल हैं?', o: ['भाग १', 'भाग २', 'भाग ३', 'भाग ४'], a: 2 },
+        { q: 'महाराष्ट्र पुलिस ध्वज का रंग क्या होता है?', o: ['गहरा नीला', 'लाल', 'हरा', 'पीला'], a: 0 },
+        { q: 'भारत में पुलिस स्मृति दिवस कब मनाया जाता है?', o: ['१५ जनवरी', '२१ अक्टूबर', '२ अक्टूबर', '१० दिसंबर'], a: 1 },
+        { q: 'ग्राम पंचायत का सचिव कौन होता है?', o: ['सरपंच', 'तलाठी', 'ग्रामसेवक', 'पटवारी'], a: 2 },
+        { q: 'कंप्यूटर विज्ञान में स्टैक डेटा स्ट्रक्चर किस सिद्धांत पर कार्य करता है?', o: ['जो अंत में आए वही पहले बाहर', 'जो पहले आए वही पहले बाहर', 'यादृच्छिक चयन', 'दोहरी क्रमबद्धता'], a: 0 },
+        { q: 'क्यू डेटा स्ट्रक्चर किस सिद्धांत पर कार्य करता है?', o: ['जो अंत में आए वही पहले बाहर', 'जो पहले आए वही पहले बाहर', 'उल्टा क्रम', 'इनमें से कोई नहीं'], a: 1 },
+        { q: 'मांग के नियम के अनुसार कीमत बढ़ने पर मांग सामान्यतः क्या होती है?', o: ['कम होती है', 'बढ़ती है', 'स्थिर रहती है', 'दोगुनी होती है'], a: 0 },
+        { q: 'भारत में मौद्रिक नीति को नियंत्रित करने वाला केंद्रीय बैंक कौन-सा है?', o: ['भारतीय स्टेट बैंक', 'पंजाब नेशनल बैंक', 'भारतीय रिज़र्व बैंक', 'नाबार्ड'], a: 2 },
+        { q: 'किरचॉफ का धारा नियम किसके संरक्षण पर आधारित है?', o: ['ऊर्जा संरक्षण', 'विद्युत आवेश संरक्षण', 'द्रव्यमान संरक्षण', 'संवेग संरक्षण'], a: 1 },
+        { q: 'सौरमंडल के किस ग्रह को लाल ग्रह कहा जाता है?', o: ['मंगल', 'शुक्र', 'बुध', 'शनि'], a: 0 },
+        { q: 'सूर्य के सबसे निकट स्थित ग्रह कौन-सा है?', o: ['शुक्र', 'मंगल', 'बुध', 'पृथ्वी'], a: 2 },
+        { q: 'क्षेत्रफल की दृष्टि से महाराष्ट्र का सबसे बड़ा जिला कौन-सा है?', o: ['पुणे', 'अहिल्यानगर', 'नागपुर', 'नासिक'], a: 1 }
+      ],
+      en: [
+        { q: 'Which is the highest peak in Maharashtra?', o: ['Kalsubai', 'Salher', 'Mahabaleshwar', 'Harishchandragad'], a: 0 },
+        { q: 'In which year was Savitribai Phule Pune University (SPPU) established?', o: ['1949', '1955', '1960', '1952'], a: 0 },
+        { q: 'Which is the longest river in Maharashtra, also called Dakshin Ganga?', o: ['Krishna', 'Godavari', 'Tapi', 'Bhima'], a: 1 },
+        { q: 'When was the state of Maharashtra formed?', o: ['15 August 1947', '26 January 1950', '1 May 1960', '2 October 1959'], a: 2 },
+        { q: 'Who was the Chairman of the Drafting Committee of the Indian Constitution?', o: ['Dr. B. R. Ambedkar', 'Dr. Rajendra Prasad', 'Jawaharlal Nehru', 'Vallabhbhai Patel'], a: 0 },
+        { q: 'When did the Constitution of India come into effect?', o: ['15 August 1947', '26 January 1950', '26 November 1949', '1 May 1960'], a: 1 },
+        { q: 'Fundamental Rights are included in which Part of the Indian Constitution?', o: ['Part 1', 'Part 2', 'Part 3', 'Part 4'], a: 2 },
+        { q: 'What is the color of the Maharashtra Police flag?', o: ['Dark Blue', 'Red', 'Green', 'Yellow'], a: 0 },
+        { q: 'When is Police Commemoration Day observed in India?', o: ['15 January', '21 October', '2 October', '10 December'], a: 1 },
+        { q: 'Who serves as the secretary of a Gram Panchayat in Maharashtra?', o: ['Sarpanch', 'Talathi', 'Gramsevak', 'Police Patil'], a: 2 },
+        { q: 'Which principle does a Stack data structure follow?', o: ['LIFO (Last In, First Out)', 'FIFO (First In, First Out)', 'Random Access', 'Priority Order'], a: 0 },
+        { q: 'Which principle does a Queue data structure follow?', o: ['LIFO (Last In, First Out)', 'FIFO (First In, First Out)', 'Reverse Order', 'None of these'], a: 1 },
+        { q: 'According to the Law of Demand, when price increases, demand usually:', o: ['Decreases', 'Increases', 'Remains fixed', 'Doubles'], a: 0 },
+        { q: 'Which central bank controls monetary policy in India?', o: ['State Bank of India', 'Bank of Maharashtra', 'Reserve Bank of India', 'NABARD'], a: 2 },
+        { q: 'Kirchhoff’s Current Law (KCL) is based on the conservation of:', o: ['Energy', 'Electric Charge', 'Mass', 'Momentum'], a: 1 },
+        { q: 'Which planet is known as the Red Planet?', o: ['Mars', 'Venus', 'Mercury', 'Saturn'], a: 0 },
+        { q: 'In the EJOTY alphabet coding trick, what is the position number of the letter T?', o: ['10', '15', '20', '25'], a: 2 },
+        { q: 'Which is the largest district in Maharashtra by area?', o: ['Pune', 'Ahilyanagar', 'Nagpur', 'Nashik'], a: 1 }
+      ]
+    };
+
+    var curLang = 'hi';
+    var authMode = 'signup';
+    var curCat = 'ALL';
+    var curTab = 'tab1';
+    var curErrKey = '';
+    var curNoteRef = null;
+    var curUser = null;
+    var autoNotes = { mr: [], hi: [], en: [] };
+    var loadedCats = {};
+    var todayIdx = new Date().getDate();
+    var toastTimer = null;
+
+    var qz = [];
+    var qi = 0;
+    var qScore = 0;
+    var qAnswered = false;
+    var qSelectedIdx = -1;
+    var qDoneState = false;
+
+    function getSavedLang() {
+      try {
+        var l = localStorage.getItem('sh_lang');
+        if (l === 'mr' || l === 'hi' || l === 'en') return l;
+      } catch (e) {}
+      return 'hi';
     }
-    users[key] = {name: u, pass: p, course: c};
-    try { localStorage.setItem('sh_users', JSON.stringify(users)); } catch(e){}
-    openHome(u, c);
-  } else {
-    if(!users[key] || users[key].pass !== p){
-      err.innerText = 'गलत Username या Password! पहले नया अकाउंट (Sign Up) बनाएं।';
-      err.style.display = 'block';
-      return;
+
+    function t(key) {
+      return UI[curLang][key] || '';
     }
-    openHome(users[key].name, users[key].course);
-  }
-}
 
-function openHome(u, c){
-  try { localStorage.setItem('sh_active', JSON.stringify({name: u, course: c})); } catch(e){}
-  document.getElementById('uShow').innerText = '@' + u + ' • ' + c;
-  document.getElementById('loginBox').classList.add('hide');
-  showCat('ALL', null);
-  fetchLiveQuiz();
-}
+    function hasValidScript(text, lang) {
+      if (!text) return false;
+      var deva = text.match(/[\u0900-\u097F]/g) || [];
+      var latin = text.match(/[A-Za-z]/g) || [];
+      if (lang === 'mr' || lang === 'hi') {
+        return deva.length >= 4 && deva.length >= latin.length;
+      }
+      return latin.length >= 4 && deva.length === 0;
+    }
 
-function logoutApp(){
-  if(confirm('क्या आप लॉगआउट करना चाहते हैं?')){
-    try { localStorage.removeItem('sh_active'); } catch(e){}
-    document.getElementById('loginBox').classList.remove('hide');
-  }
-}
+    function shuffle(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
+      }
+      return a;
+    }
 
-function fetchAutoTopics(cat){
-  if(loadedCats[cat]) return;
-  loadedCats[cat] = true;
-  var list = pools[cat] || pools['ALL'];
-  var q = encodeURIComponent(list[todayIdx % list.length]);
-  var api = ['https:','','en.wikipedia.org','w','api.php?action=query&list=search&srlimit=4&format=json&origin=*&srsearch=' + q].join('/');
-  fetch(api).then(function(r){return r.json()}).then(function(res){
-    if(res.query && res.query.search){
-      res.query.search.forEach(function(item){
-        var cleanDesc = item.snippet.replace(/<[^>]*>?/gm, '');
-        data.unshift({
-          c: (cat === 'ALL') ? 'AUTO GK' : cat,
-          wiki: item.title,
-          t: '✨ ' + item.title,
-          s: 'Auto-Updated Topic (' + cat + ')',
-          b: cleanDesc + '...\n\n(पूरा नोट्स पढ़ने के लिए नीचे हरे बटन पर क्लिक करें)'
-        });
+    function decodeHtml(str) {
+      try {
+        var doc = new DOMParser().parseFromString(str, 'text/html');
+        return doc.documentElement.textContent || str;
+      } catch (e) {
+        return str;
+      }
+    }
+
+    function showToast(msg) {
+      var box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hide');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        box.classList.add('hide');
+      }, 3200);
+    }
+
+    function setLang(lang) {
+      if (lang !== 'mr' && lang !== 'hi' && lang !== 'en') return;
+      curLang = lang;
+      try {
+        localStorage.setItem('sh_lang', lang);
+      } catch (e) {}
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      var pack = UI[curLang];
+      document.documentElement.lang = curLang;
+      document.title = pack.pageTitle;
+
+      // Sync language selectors
+      document.getElementById('hdrLangSel').value = curLang;
+      var btns = document.querySelectorAll('#authLangBar .lang-btn');
+      btns.forEach(function (b) {
+        b.classList.toggle('act', b.getAttribute('data-lang') === curLang);
       });
+
+      // Auth screen text
+      document.getElementById('authBrand').textContent = pack.brand;
+      document.getElementById('authSub').textContent = pack.authSub;
+      document.getElementById('tabS').textContent = pack.signupTab;
+      document.getElementById('tabL').textContent = pack.loginTab;
+      document.getElementById('un').placeholder = pack.unPlaceholder;
+      document.getElementById('pw').placeholder = pack.pwPlaceholder;
+      document.getElementById('authBtn').textContent = (authMode === 'signup') ? pack.signupBtn : pack.loginBtn;
+
+      var crSel = document.getElementById('cr');
+      var prevCourse = crSel.value || 'MPSC';
+      crSel.innerHTML = '';
+      COURSE_KEYS.forEach(function (k) {
+        var opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = pack.courses[k];
+        crSel.appendChild(opt);
+      });
+      crSel.value = COURSE_KEYS.indexOf(prevCourse) >= 0 ? prevCourse : 'MPSC';
+
+      if (curErrKey) {
+        document.getElementById('errMsg').textContent = pack[curErrKey];
+        document.getElementById('errMsg').style.display = 'block';
+      } else {
+        document.getElementById('errMsg').style.display = 'none';
+      }
+
+      // Header
+      document.getElementById('hdrBrand').textContent = '🎓 ' + pack.brand;
+      document.getElementById('notifBtn').title = pack.notifTitle;
+      document.getElementById('logoutBtn').title = pack.logoutTip;
+      updateUserHeader();
+
+      // Hero & Nav & Reader & Modal labels
+      document.getElementById('heroTitle').textContent = pack.heroTitle;
+      document.getElementById('heroDesc').textContent = pack.heroDesc;
+      document.getElementById('backBtn').textContent = pack.backBtn;
+      document.getElementById('navNotes').textContent = pack.navNotes;
+      document.getElementById('navQuiz').textContent = pack.navQuiz;
+      document.getElementById('quizTitle').textContent = pack.quizTitle;
+      document.getElementById('quizSrc').textContent = pack.quizSource;
+      document.getElementById('logoutTitle').textContent = pack.logoutTitle;
+      document.getElementById('logoutDesc').textContent = pack.logoutDesc;
+      document.getElementById('logoutCancel').textContent = pack.cancelBtn;
+      document.getElementById('logoutConfirm').textContent = pack.confirmLogoutBtn;
+
+      // Category pills & Notes list
+      renderPills();
+      renderCurrentCat(curCat);
+      if (curUser) {
+        fetchAutoTopics(curCat, curLang);
+      }
+
+      // Reader view update when switching language
+      if (curTab === 'tabRead') {
+        if (curNoteRef && curNoteRef.id) {
+          var match = NOTES[curLang].find(function (n) { return n.id === curNoteRef.id; });
+          if (match) {
+            openNoteReader(match);
+          } else {
+            goTab('tab1');
+          }
+        } else {
+          goTab('tab1');
+        }
+      }
+
+      // Quiz must strictly match the chosen language immediately
+      initQuizForLang(curLang);
+    }
+
+    function updateUserHeader() {
+      var pack = UI[curLang];
+      var el = document.getElementById('uShow');
+      if (curUser && curUser.name) {
+        var courseName = pack.courses[curUser.course] || pack.cats[curUser.course] || curUser.course;
+        el.textContent = '@' + curUser.name + ' • ' + courseName;
+      } else {
+        el.textContent = '@' + pack.guestLabel;
+      }
+    }
+
+    function setAuth(m) {
+      authMode = m;
+      curErrKey = '';
+      document.getElementById('errMsg').style.display = 'none';
+      document.getElementById('tabS').className = (m === 'signup') ? 'sw-btn act' : 'sw-btn';
+      document.getElementById('tabL').className = (m === 'login') ? 'sw-btn act' : 'sw-btn';
+      document.getElementById('cr').style.display = (m === 'signup') ? 'block' : 'none';
+      document.getElementById('authBtn').textContent = (m === 'signup') ? t('signupBtn') : t('loginBtn');
+    }
+
+    function showAuthErr(key) {
+      curErrKey = key;
+      var err = document.getElementById('errMsg');
+      err.textContent = t(key);
+      err.style.display = 'block';
+    }
+
+    function startApp() {
+      var u = document.getElementById('un').value.trim();
+      var p = document.getElementById('pw').value.trim();
+      var c = document.getElementById('cr').value;
+
+      if (u.length < 3 || p.length < 4) {
+        showAuthErr('errShort');
+        return;
+      }
+      var key = u.toLowerCase();
+      var users = {};
+      try { users = JSON.parse(localStorage.getItem('sh_users') || '{}'); } catch (e) {}
+
+      if (authMode === 'signup') {
+        if (users[key]) {
+          showAuthErr('errExists');
+          return;
+        }
+        users[key] = { name: u, pass: p, course: c };
+        try { localStorage.setItem('sh_users', JSON.stringify(users)); } catch (e) {}
+        curErrKey = '';
+        openHome(u, c);
+      } else {
+        if (!users[key] || users[key].pass !== p) {
+          showAuthErr('errInvalid');
+          return;
+        }
+        curErrKey = '';
+        openHome(users[key].name, users[key].course);
+      }
+    }
+
+    function openHome(u, c) {
+      curUser = { name: u, course: c };
+      try { localStorage.setItem('sh_active', JSON.stringify(curUser)); } catch (e) {}
+      document.getElementById('loginBox').classList.add('hide');
+      updateUserHeader();
+      showCat(curCat);
+      if (!qz.length) {
+        initQuizForLang(curLang);
+      }
+    }
+
+    function showNotif() {
+      showToast('🔔 ' + t('notifMsg'));
+    }
+
+    function openLogoutModal() {
+      document.getElementById('logoutModal').classList.remove('hide');
+    }
+
+    function closeLogoutModal() {
+      document.getElementById('logoutModal').classList.add('hide');
+    }
+
+    function confirmLogout() {
+      closeLogoutModal();
+      curUser = null;
+      curErrKey = '';
+      try { localStorage.removeItem('sh_active'); } catch (e) {}
+      document.getElementById('un').value = '';
+      document.getElementById('pw').value = '';
+      document.getElementById('errMsg').style.display = 'none';
+      document.getElementById('loginBox').classList.remove('hide');
+    }
+
+    function renderPills() {
+      var bar = document.getElementById('pillBar');
+      var pack = UI[curLang];
+      bar.innerHTML = '';
+      CAT_KEYS.forEach(function (cat) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = (cat === curCat) ? 'pill act' : 'pill';
+        btn.textContent = pack.cats[cat];
+        btn.onclick = function () { showCat(cat); };
+        bar.appendChild(btn);
+      });
+    }
+
+    function showCat(cat) {
+      curCat = cat;
+      renderPills();
       renderCurrentCat(cat);
+      fetchAutoTopics(cat, curLang);
     }
-  }).catch(function(){});
-}
 
-function showCat(cat,el){
-  if(el){document.querySelectorAll('.pill').forEach(function(x){x.classList.remove('act')});el.classList.add('act');}
-  renderCurrentCat(cat);
-  fetchAutoTopics(cat);
-}
+    function fetchAutoTopics(cat, lang) {
+      var cacheKey = lang + '_' + cat;
+      if (loadedCats[cacheKey]) return;
+      loadedCats[cacheKey] = true;
 
-function renderCurrentCat(cat){
-  var b=document.getElementById('listBox');b.innerHTML='';
-  data.forEach(function(n){
-    if(cat!=='ALL'&&n.c!==cat)return;
-    var d=document.createElement('div');d.className='item';
-    var badgeColor = (n.t.indexOf('✨') === 0) ? '#0f766e' : '#1d4ed8';
-    d.innerHTML='<div style="padding-right:10px"><small style="color:'+badgeColor+';font-weight:bold">'+n.c+'</small><br><b style="font-size:15px">'+n.t+'</b><br><small style="color:#64748b">'+n.s+'</small></div>';
-    var btn=document.createElement('button');btn.type='button';btn.className='btn';
-    btn.innerText='पढ़ें';
-    btn.onclick=function(){
-      document.getElementById('rT').innerText=n.t;
-      document.getElementById('rB').innerText=n.b;
-      curWiki=n.wiki;
-      addWikiBtn();
-      goTab('tabRead');
-    };
-    d.appendChild(btn);b.appendChild(d);
-  });
-}
+      var poolMap = WIKI_POOLS[lang] || WIKI_POOLS.en;
+      var list = poolMap[cat] || poolMap.ALL;
+      var q = encodeURIComponent(list[todayIdx % list.length]);
+      var wikiHost = lang + '.wikipedia.org';
+      var api = 'https://' + wikiHost + '/w/api.php?action=query&list=search&srlimit=4&format=json&origin=*&srsearch=' + q;
 
-function addWikiBtn(){
-  var old=document.getElementById('wBtn'); if(old)old.remove();
-  if(!curWiki)return;
-  var wb=document.createElement('button');
-  wb.id='wBtn'; wb.type='button'; wb.className='btn';
-  wb.style.width='100%'; wb.style.marginTop='14px'; wb.style.background='#0f766e';
-  wb.innerText='🌐 पूरा आर्टिकल पढ़ें (Auto Live Notes)';
-  wb.onclick=function(){
-    wb.innerText='⏳ लोड हो रहा है...';
-    var wUrl = ['https:','','en.wikipedia.org','api','rest_v1','page','summary',encodeURIComponent(curWiki)].join('/');
-    fetch(wUrl).then(function(r){return r.json()}).then(function(res){
-      document.getElementById('rB').innerText = (res.extract || 'जानकारी उपलब्ध नहीं');
-      wb.remove();
-    }).catch(function(){ wb.innerText='❌ इंटरनेट कनेक्शन जांचें'; });
-  };
-  document.getElementById('tabRead').appendChild(wb);
-}
+      fetch(api)
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.query || !res.query.search) return;
+          var pack = UI[lang];
+          var existingTitles = {};
+          autoNotes[lang].forEach(function (n) { existingTitles[n.wiki] = true; });
 
-function goTab(id){
-  ['tab1','tab2','tabRead'].forEach(function(x){document.getElementById(x).classList.add('hide')});
-  document.getElementById(id).classList.remove('hide');
-}
+          res.query.search.forEach(function (item) {
+            if (!item || !item.title || existingTitles[item.title]) return;
+            var cleanDesc = decodeHtml((item.snippet || '').replace(/<[^>]*>?/gm, '')).trim();
+            if (!hasValidScript(item.title, lang) || !hasValidScript(cleanDesc, lang)) return;
+            existingTitles[item.title] = true;
+            autoNotes[lang].unshift({
+              c: cat,
+              wiki: item.title,
+              lang: lang,
+              isAuto: true,
+              t: item.title,
+              s: pack.autoSub + ' (' + pack.cats[cat] + ')',
+              b: cleanDesc + '...\n\n' + pack.autoHint
+            });
+          });
 
-var qz=new Array(); var qi=0;
-function fetchLiveQuiz(){
-  document.getElementById('qQ').innerText='⏳ नए 10 सवाल लोड हो रहे हैं...';
-  var qUrl = ['https:','','opentdb.com','api.php?amount=10&type=multiple'].join('/');
-  fetch(qUrl).then(function(r){return r.json()}).then(function(res){
-    if(res.results && res.results.length){
-      qz=res.results.map(function(item){
-        var all=item.incorrect_answers.concat(new Array(item.correct_answer));
-        all.sort(function(){return 0.5-Math.random()});
-        return {q:decodeHtml(item.question), o:all.map(decodeHtml), a:all.indexOf(item.correct_answer)};
+          if (curLang === lang && curCat === cat) {
+            renderCurrentCat(cat);
+          }
+        })
+        .catch(function () {});
+    }
+
+    function renderCurrentCat(cat) {
+      var box = document.getElementById('listBox');
+      var pack = UI[curLang];
+      box.innerHTML = '';
+
+      var combined = (autoNotes[curLang] || []).concat(NOTES[curLang] || []);
+      combined.forEach(function (n) {
+        if (cat !== 'ALL' && n.c !== cat) return;
+        var item = document.createElement('div');
+        item.className = 'item';
+
+        var meta = document.createElement('div');
+        meta.className = 'item-meta';
+
+        var tag = document.createElement('small');
+        tag.className = 'cat-tag';
+        tag.style.color = n.isAuto ? '#0f766e' : '#1d4ed8';
+        tag.textContent = (n.isAuto && n.c === 'ALL') ? pack.autoBadge : (pack.cats[n.c] || n.c);
+
+        var title = document.createElement('b');
+        title.textContent = (n.isAuto ? '✨ ' : '') + n.t;
+
+        var sub = document.createElement('small');
+        sub.className = 'sub';
+        sub.textContent = n.s;
+
+        meta.appendChild(tag);
+        meta.appendChild(title);
+        meta.appendChild(sub);
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn';
+        btn.textContent = pack.readBtn;
+        btn.onclick = function () {
+          openNoteReader(n);
+          goTab('tabRead');
+        };
+
+        item.appendChild(meta);
+        item.appendChild(btn);
+        box.appendChild(item);
       });
-      qi=0; loadQ();
     }
-  }).catch(function(){
-    qz=new Array({q:'महाराष्ट्र का सबसे ऊँचा शिखर कौन-सा है?',o:new Array('कळसूबाई','साल्हेर','महाबळेश्वर'),a:0},{q:'SPPU की स्थापना कब हुई थी?',o:new Array('1949','1955','1960'),a:0});
-    qi=0; loadQ();
-  });
-}
 
-function decodeHtml(t){var e=document.createElement('textarea');e.innerHTML=t;return e.value;}
+    function openNoteReader(note) {
+      var pack = UI[curLang];
+      curNoteRef = note;
+      document.getElementById('rMeta').textContent = (note.isAuto && note.c === 'ALL') ? pack.autoBadge : (pack.cats[note.c] || note.c);
+      document.getElementById('rT').textContent = note.t;
+      document.getElementById('rB').textContent = note.b;
+      addWikiBtn(note);
+    }
 
-function loadQ(){
-  if(!qz.length)return;
-  document.getElementById('qRes').innerText='';document.getElementById('nxtB').classList.add('hide');
-  var it=qz[qi];document.getElementById('qQ').innerText='('+(qi+1)+'/'+qz.length+') '+it.q;
-  var bx=document.getElementById('qBtns');bx.innerHTML='';
-  it.o.forEach(function(op,i){
-    var bt=document.createElement('button');bt.type='button';bt.className='opt';bt.innerText=op;
-    bt.onclick=function(){
-      bx.querySelectorAll('.opt').forEach(function(x){x.disabled=true});
-      bt.style.background=(i===it.a)?'#dcfce7':'#fee2e2';
-      document.getElementById('qRes').innerText=(i===it.a)?'✅ बिल्कुल सही जवाब!':'❌ गलत जवाब!';
-      document.getElementById('nxtB').classList.remove('hide');
-    };
-    bx.appendChild(bt);
-  });
-}
-function nxtQ(){qi++;if(qi<qz.length)loadQ();else fetchLiveQuiz();}
+    function addWikiBtn(note) {
+      var wrap = document.getElementById('wikiBtnWrap');
+      wrap.innerHTML = '';
+      if (!note || !note.wiki) return;
 
-// Auto-Login Check when App Opens
-try {
-  var savedUser = JSON.parse(localStorage.getItem('sh_active'));
-  if(savedUser && savedUser.name){
-    openHome(savedUser.name, savedUser.course);
-  }
-} catch(e){}
-</script>
+      var wb = document.createElement('button');
+      wb.type = 'button';
+      wb.className = 'btn btn-wiki';
+      wb.textContent = '🌐 ' + t('wikiBtn');
+      var reqLang = curLang;
+
+      wb.onclick = function () {
+        wb.disabled = true;
+        wb.textContent = '⏳ ' + UI[reqLang].wikiLoading;
+        var wUrl = 'https://' + reqLang + '.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(note.wiki);
+        fetch(wUrl)
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (curLang !== reqLang) return;
+            var extract = (res && res.extract) ? res.extract.trim() : '';
+            if (extract && hasValidScript(extract, reqLang)) {
+              document.getElementById('rB').textContent = extract;
+              wrap.innerHTML = '';
+            } else {
+              wb.disabled = false;
+              wb.textContent = UI[reqLang].wikiEmpty;
+            }
+          })
+          .catch(function () {
+            if (curLang !== reqLang) return;
+            wb.disabled = false;
+            wb.textContent = '❌ ' + UI[reqLang].wikiErr;
+          });
+      };
+      wrap.appendChild(wb);
+    }
+
+    function goTab(id) {
+      curTab = id;
+      ['tab1', 'tab2', 'tabRead'].forEach(function (x) {
+        document.getElementById(x).classList.add('hide');
+      });
+      document.getElementById(id).classList.remove('hide');
+      document.getElementById('navNotes').classList.toggle('act', id === 'tab1' || id === 'tabRead');
+      document.getElementById('navQuiz').classList.toggle('act', id === 'tab2');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initQuizForLang(lang) {
+      var bank = QUIZ_BANKS[lang] || QUIZ_BANKS.en;
+      qz = shuffle(bank).slice(0, 10).map(function (item) {
+        var optsWithFlag = item.o.map(function (text, idx) {
+          return { text: text, ok: idx === item.a };
+        });
+        var shuffledOpts = shuffle(optsWithFlag);
+        var correctIdx = 0;
+        var cleanOpts = shuffledOpts.map(function (o, idx) {
+          if (o.ok) correctIdx = idx;
+          return o.text;
+        });
+        return { q: item.q, o: cleanOpts, a: correctIdx };
+      });
+      qi = 0;
+      qScore = 0;
+      qAnswered = false;
+      qSelectedIdx = -1;
+      qDoneState = false;
+      renderQuizState();
+    }
+
+    function updateQuizScoreUI() {
+      document.getElementById('quizScore').textContent = t('scoreLabel') + ': ' + qScore + '/' + qz.length;
+    }
+
+    function renderQuizState() {
+      updateQuizScoreUI();
+      var body = document.getElementById('quizBody');
+      var done = document.getElementById('quizDone');
+
+      if (qDoneState) {
+        body.classList.add('hide');
+        done.classList.remove('hide');
+        document.getElementById('qDoneTitle').textContent = '🎉 ' + t('doneTitle');
+        document.getElementById('qDoneDesc').textContent = t('doneMsg')
+          .replace('{score}', String(qScore))
+          .replace('{total}', String(qz.length));
+        document.getElementById('qRestartBtn').textContent = t('restartBtn');
+        return;
+      }
+
+      done.classList.add('hide');
+      body.classList.remove('hide');
+
+      if (!qz.length) {
+        document.getElementById('qQ').textContent = t('loadingQuiz');
+        return;
+      }
+
+      var it = qz[qi];
+      document.getElementById('qQ').textContent = '(' + (qi + 1) + '/' + qz.length + ') ' + it.q;
+      var qRes = document.getElementById('qRes');
+      var nxtB = document.getElementById('nxtB');
+      var bx = document.getElementById('qBtns');
+      bx.innerHTML = '';
+
+      it.o.forEach(function (op, i) {
+        var bt = document.createElement('button');
+        bt.type = 'button';
+        bt.className = 'opt';
+        bt.textContent = op;
+
+        if (qAnswered) {
+          bt.disabled = true;
+          if (i === it.a) bt.classList.add('ok');
+          else if (i === qSelectedIdx) bt.classList.add('bad');
+        }
+
+        bt.onclick = function () {
+          if (qAnswered) return;
+          qAnswered = true;
+          qSelectedIdx = i;
+          if (i === it.a) qScore++;
+          renderQuizState();
+        };
+        bx.appendChild(bt);
+      });
+
+      if (qAnswered) {
+        if (qSelectedIdx === it.a) {
+          qRes.style.color = '#15803d';
+          qRes.textContent = '✅ ' + t('correctMsg');
+        } else {
+          qRes.style.color = '#b91c1c';
+          qRes.textContent = '❌ ' + t('wrongMsg');
+        }
+        nxtB.textContent = (qi + 1 < qz.length) ? t('nextBtn') : t('finishBtn');
+        nxtB.classList.remove('hide');
+      } else {
+        qRes.textContent = '';
+        nxtB.classList.add('hide');
+      }
+    }
+
+    function nxtQ() {
+      if (qi + 1 < qz.length) {
+        qi++;
+        qAnswered = false;
+        qSelectedIdx = -1;
+        renderQuizState();
+      } else {
+        qDoneState = true;
+        renderQuizState();
+      }
+    }
+
+    function restartQuiz() {
+      initQuizForLang(curLang);
+    }
+
+    // Initialize saved language first
+    curLang = getSavedLang();
+    applyLanguage();
+
+    // Auto-Login Check when App Opens
+    try {
+      var savedUser = JSON.parse(localStorage.getItem('sh_active'));
+      if (savedUser && savedUser.name) {
+        openHome(savedUser.name, savedUser.course);
+      }
+    } catch (e) {}
+  </script>
 </body>
 </html>
