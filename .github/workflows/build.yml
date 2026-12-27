@@ -1,4 +1,4 @@
-name: Build StudyHub Pro APK & AAB
+name: Build StudyHub Pro Signed AAB & APK
 
 on:
   push:
@@ -34,15 +34,23 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Decode Keystore
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/studyhub-release.jks
+
       - name: Build Debug APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Build Release AAB (Play Store)
+      - name: Build Signed Release AAB (Play Store)
         working-directory: android
-        run: ./gradlew bundleRelease
+        run: |
+          ./gradlew bundleRelease \
+            -Pandroid.injected.signing.store.file=$(pwd)/app/studyhub-release.jks \
+            -Pandroid.injected.signing.store.password=${{ secrets.KEYSTORE_PASSWORD }} \
+            -Pandroid.injected.signing.key.alias=${{ secrets.KEY_ALIAS }} \
+            -Pandroid.injected.signing.key.password=${{ secrets.KEY_PASSWORD }}
 
       - name: Upload APK File
         uses: actions/upload-artifact@v4
@@ -50,8 +58,8 @@ jobs:
           name: StudyHub-Pro-Debug-APK
           path: android/app/build/outputs/apk/debug/*.apk
 
-      - name: Upload AAB File
+      - name: Upload Signed AAB File
         uses: actions/upload-artifact@v4
         with:
-          name: StudyHub-Pro-Release-AAB
+          name: StudyHub-Pro-Signed-AAB
           path: android/app/build/outputs/bundle/release/*.aab
