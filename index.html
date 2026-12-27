@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>StudyHub Pro • Free Exam & SPPU App</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:#f8fafc!important;color:#0f172a!important;padding-bottom:80px}
+.auth{position:fixed;inset:0;background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);display:flex;justify-content:center;align-items:center;z-index:99;padding:20px}
+.card-a{background:#fff;width:100%;max-width:370px;padding:26px 22px;border-radius:24px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.logo-c{width:60px;height:60px;background:#eff6ff;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 10px}
+.sw-box{display:flex;background:#f1f5f9;padding:4px;border-radius:12px;margin:14px 0}
+.sw-btn{flex:1;padding:9px;border:none;background:none;font-weight:bold;font-size:13px;color:#64748b;border-radius:9px;cursor:pointer}
+.sw-btn.act{background:#fff;color:#1d4ed8;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.err{color:#dc2626;font-size:12px;font-weight:bold;margin-bottom:8px;display:none}
+.inp{width:100%;padding:12px 14px;margin:6px 0;border:1.5px solid #e2e8f0;border-radius:12px;font-size:14px;background:#f8fafc;color:#0f172a;outline:none}
+.inp:focus{border-color:#2563eb;background:#fff}
+.btn{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;border:none;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:bold;cursor:pointer;box-shadow:0 4px 10px rgba(37,99,235,.25)}
+.hdr{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;border-radius:0 0 18px 18px}
+.h-btns{display:flex;gap:8px}
+.ic-b{background:rgba(255,255,255,.15);color:#fff;border:none;width:36px;height:36px;border-radius:11px;font-size:16px;cursor:pointer}
+.box{padding:16px;max-width:500px;margin:auto}
+.hero{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:18px;border-radius:18px;margin-bottom:16px;box-shadow:0 8px 20px rgba(37,99,235,.2)}
+.hero h3{font-size:17px;margin-bottom:4px}
+.hero p{font-size:12px;opacity:.9;line-height:1.4}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+.pill{background:#fff;color:#475569;border:1px solid #e2e8f0;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap;cursor:pointer}
+.pill.act{background:#0f172a;color:#fff;border-color:#0f172a}
+.item{background:#fff;padding:16px;border-radius:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;border:1px solid #f1f5f9;box-shadow:0 4px 12px rgba(15,23,42,.04)}
+.opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1.5px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:14px}
+.nav{position:fixed;bottom:0;left:0;width:100%;background:#fff;display:flex;border-top:1px solid #e2e8f0;padding:10px 0;z-index:50}
+.nav button{flex:1;background:none;border:none;font-weight:bold;color:#1e3a8a;font-size:13px;cursor:pointer}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="auth" id="loginBox">
+  <div class="card-a">
+    <div class="logo-c">🎓</div>
+    <h2 style="color:#0f172a;font-size:21px;margin-bottom:3px">StudyHub Pro</h2>
+    <p style="font-size:12px;color:#64748b">100% Free • Auto Daily Notes • No OTP</p>
+    <div class="sw-box">
+      <button type="button" class="sw-btn act" id="tabS" onclick="setAuth('signup')">नया अकाउंट (Sign Up)</button>
+      <button type="button" class="sw-btn" id="tabL" onclick="setAuth('login')">लॉगिन (Login)</button>
+    </div>
+    <div class="err" id="errMsg"></div>
+    <input type="text" id="un" class="inp" placeholder="Username लिखें (जैसे: Vicky)">
+    <input type="password" id="pw" class="inp" placeholder="Password (कम से कम 4 अक्षर)">
+    <select id="cr" class="inp">
+      <option value="MPSC">🎯 MPSC / Maharashtra Bharti</option>
+      <option value="UPSC">🏛️ UPSC / Civil Services</option>
+      <option value="POLICE">🚓 Police Bharti / Talathi</option>
+      <option value="BCS">💻 SPPU: B.Sc (CS) / BCA</option>
+      <option value="BCOM">📊 SPPU: B.Com / BBA</option>
+      <option value="ENGG">⚙️ SPPU: Engineering</option>
+      <option value="SSC">🏦 SSC / Railway / Banking</option>
+    </select>
+    <button type="button" class="btn" id="authBtn" style="width:100%;padding:13px;font-size:15px;margin-top:10px" onclick="startApp()">अकाउंट बनाएं और शुरू करें ➔</button>
+  </div>
+</div>
+<div class="hdr">
+  <div><b style="font-size:17px">🎓 StudyHub Pro</b><br><small id="uShow" style="color:#93c5fd">@student</small></div>
+  <div class="h-btns">
+    <button type="button" class="ic-b" onclick="alert('🔔 आज के नए स्टडी टॉपिक्स और 10 लाइव क्विज़ सवाल अपडेट हो चुके हैं!')">🔔</button>
+    <button type="button" class="ic-b" onclick="logoutApp()" title="Logout">🚪</button>
+  </div>
+</div>
+<div class="box">
+  <div id="tab1">
+    <div class="hero">
+      <h3>🔥 आज का स्मार्ट स्टडी ज़ोन</h3>
+      <p>यहाँ रोज़ाना तारीख के अनुसार नए नोट्स और लाइव क्विज़ अपने आप अपडेट होते हैं—बिल्कुल मुफ्त!</p>
+    </div>
+    <div class="pills">
+      <button type="button" class="pill act" onclick="showCat('ALL',this)">सभी</button>
+      <button type="button" class="pill" onclick="showCat('MPSC',this)">MPSC</button>
+      <button type="button" class="pill" onclick="showCat('UPSC',this)">UPSC</button>
+      <button type="button" class="pill" onclick="showCat('POLICE',this)">Police</button>
+      <button type="button" class="pill" onclick="showCat('BCS',this)">B.Sc</button>
+      <button type="button" class="pill" onclick="showCat('BCOM',this)">B.Com</button>
+      <button type="button" class="pill" onclick="showCat('ENGG',this)">Engg</button>
+      <button type="button" class="pill" onclick="showCat('SSC',this)">SSC</button>
+    </div>
+    <div id="listBox"></div>
+  </div>
+  <div id="tabRead" class="hide" style="background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.05)">
+    <button type="button" class="btn" style="background:#475569;margin-bottom:12px" onclick="goTab('tab1')">← वापस जाएं</button>
+    <h3 id="rT" style="color:#0f172a;margin-bottom:8px"></h3>
+    <p id="rB" style="line-height:1.7;font-size:14px;white-space:pre-line;color:#334155"></p>
+  </div>
+  <div id="tab2" class="hide" style="background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.05)">
+    <h3 style="color:#1e3a8a;margin-bottom:10px">🏆 Daily Live Exam Quiz</h3>
+    <p id="qQ" style="font-weight:bold;margin-bottom:12px;font-size:15px"></p>
+    <div id="qBtns"></div>
+    <p id="qRes" style="margin-top:10px;font-weight:bold"></p>
+    <button type="button" id="nxtB" class="btn hide" style="width:100%;margin-top:10px" onclick="nxtQ()">अगला सवाल ➔</button>
+  </div>
+</div>
+<div class="nav">
+  <button type="button" onclick="goTab('tab1')">📚 Study Notes</button>
+  <button type="button" onclick="goTab('tab2')">🏆 Daily Quiz</button>
+</div>
+<script>
+var data = [
+  {c:'MPSC',wiki:'Maharashtra',t:'महाराष्ट्र भूगोल व प्रशासन (Core)',s:'MPSC Rajyaseva & Combine IMP',b:'1. स्थापना: 1 मई 1960 (राजधानी: मुंबई, उपराजधानी: नागपुर)\n2. सबसे ऊँचा शिखर: कळसूबाई (1646m - अहिल्यानगर)\n3. सबसे लंबी नदी: गोदावरी (दक्षिण गंगा)\n4. सबसे बड़ा जिला: अहिल्यानगर (अहमदनगर)'},
+  {c:'UPSC',wiki:'Constitution_of_India',t:'Indian Polity (भारतीय संविधान)',s:'UPSC Prelims • Laxmikanth Summary',b:'1. संविधान लागू: 26 जनवरी 1950\n2. प्रारूप समिति अध्यक्ष: डॉ. बाबासाहेब आंबेडकर\n3. मूल अधिकार: भाग 3 (अनुच्छेद 12-35)'},
+  {c:'POLICE',wiki:'Maharashtra_Police',t:'महाराष्ट्र पोलीस भरती व तलाठी विशेष',s:'पोलीस प्रशासन व सामान्य ज्ञान',b:'1. पोलीस ध्वज रंग: गडद निळा\n2. पोलीस स्मृती दिन: 21 ऑक्टोबर\n3. ग्रामपंचायत सचिव: ग्रामसेवक'},
+  {c:'BCS',wiki:'C_(programming_language)',t:'C Programming & Data Structures',s:'SPPU B.Sc CS / BCA • 8 Marks',b:'1. Flowchart: Oval, Parallelogram, Rectangle, Diamond (O-P-R-D-A)\n2. Stack: LIFO | Queue: FIFO'},
+  {c:'BCOM',wiki:'Supply_and_demand',t:'Business Economics & Accounting',s:'SPPU B.Com / BBA • Exam Booster',b:'Law of Demand: कीमत बढ़ने पर मांग कम होती है और कीमत घटने पर मांग बढ़ती है।'},
+  {c:'ENGG',wiki:'Calculus',t:'Engineering Mathematics & Physics',s:'SPPU FE Formula Sheet',b:'Leibnitz Theorem, Rolle’s Theorem, Kirchhoff’s Laws (KCL & KVL).'},
+  {c:'SSC',wiki:'Aptitude',t:'SSC, Railway & Banking Tricks',s:'CGL, CHSL, RRB & IBPS IMP',b:'Coding Trick: EJOTY = 5, 10, 15, 20, 25'}
+];
+
+var pools = {
+  'ALL': new Array('Indian history', 'Indian geography', 'General science', 'Indian economy'),
+  'MPSC': new Array('Maratha Empire', 'Geography of Maharashtra', 'Western Ghats', 'Economy of Maharashtra'),
+  'UPSC': new Array('Constitution of India', 'Fundamental rights in India', 'Indian independence movement', 'Supreme Court of India'),
+  'POLICE': new Array('Indian Penal Code', 'Maharashtra Police', 'Cybercrime in India', 'Right to Information Act'),
+  'BCS': new Array('Data structure', 'Operating system', 'Database management system', 'Computer network'),
+  'BCOM': new Array('Macroeconomics', 'Financial accounting', 'Reserve Bank of India', 'Goods and Services Tax'),
+  'ENGG': new Array('Thermodynamics', 'Fluid mechanics', 'Linear algebra', 'Digital electronics'),
+  'SSC': new Array('Solar System', 'Human body', 'Rivers of India', 'Indian Parliament')
+};
+
+var authMode = 'signup';
+var todayIdx = new Date().getDate();
+var curWiki = '';
+var loadedCats = {};
+
+function setAuth(m){
+  authMode = m;
+  document.getElementById('errMsg').style.display = 'none';
+  document.getElementById('tabS').className = (m==='signup') ? 'sw-btn act' : 'sw-btn';
+  document.getElementById('tabL').className = (m==='login') ? 'sw-btn act' : 'sw-btn';
+  document.getElementById('cr').style.display = (m==='signup') ? 'block' : 'none';
+  document.getElementById('authBtn').innerText = (m==='signup') ? 'अकाउंट बनाएं और शुरू करें ➔' : 'लॉगिन करें ➔';
+}
+
+function startApp(){
+  var u = document.getElementById('un').value.trim();
+  var p = document.getElementById('pw').value.trim();
+  var c = document.getElementById('cr').value;
+  var err = document.getElementById('errMsg');
+  if(u.length < 3 || p.length < 4){
+    err.innerText = 'Username 3+ और Password 4+ अक्षर लिखें';
+    err.style.display = 'block';
+    return;
+  }
+  var key = u.toLowerCase();
+  var users = {};
+  try { users = JSON.parse(localStorage.getItem('sh_users') || '{}'); } catch(e){}
+
+  if(authMode === 'signup'){
+    if(users[key]){
+      err.innerText = 'यह Username पहले से है! ऊपर Login पर क्लिक करें।';
+      err.style.display = 'block';
+      return;
+    }
+    users[key] = {name: u, pass: p, course: c};
+    try { localStorage.setItem('sh_users', JSON.stringify(users)); } catch(e){}
+    openHome(u, c);
+  } else {
+    if(!users[key] || users[key].pass !== p){
+      err.innerText = 'गलत Username या Password! पहले नया अकाउंट (Sign Up) बनाएं।';
+      err.style.display = 'block';
+      return;
+    }
+    openHome(users[key].name, users[key].course);
+  }
+}
+
+function openHome(u, c){
+  try { localStorage.setItem('sh_active', JSON.stringify({name: u, course: c})); } catch(e){}
+  document.getElementById('uShow').innerText = '@' + u + ' • ' + c;
+  document.getElementById('loginBox').classList.add('hide');
+  showCat('ALL', null);
+  fetchLiveQuiz();
+}
+
+function logoutApp(){
+  if(confirm('क्या आप लॉगआउट करना चाहते हैं?')){
+    try { localStorage.removeItem('sh_active'); } catch(e){}
+    document.getElementById('loginBox').classList.remove('hide');
+  }
+}
+
+function fetchAutoTopics(cat){
+  if(loadedCats[cat]) return;
+  loadedCats[cat] = true;
+  var list = pools[cat] || pools['ALL'];
+  var q = encodeURIComponent(list[todayIdx % list.length]);
+  var api = ['https:','','en.wikipedia.org','w','api.php?action=query&list=search&srlimit=4&format=json&origin=*&srsearch=' + q].join('/');
+  fetch(api).then(function(r){return r.json()}).then(function(res){
+    if(res.query && res.query.search){
+      res.query.search.forEach(function(item){
+        var cleanDesc = item.snippet.replace(/<[^>]*>?/gm, '');
+        data.unshift({
+          c: (cat === 'ALL') ? 'AUTO GK' : cat,
+          wiki: item.title,
+          t: '✨ ' + item.title,
+          s: 'Auto-Updated Topic (' + cat + ')',
+          b: cleanDesc + '...\n\n(पूरा नोट्स पढ़ने के लिए नीचे हरे बटन पर क्लिक करें)'
+        });
+      });
+      renderCurrentCat(cat);
+    }
+  }).catch(function(){});
+}
+
+function showCat(cat,el){
+  if(el){document.querySelectorAll('.pill').forEach(function(x){x.classList.remove('act')});el.classList.add('act');}
+  renderCurrentCat(cat);
+  fetchAutoTopics(cat);
+}
+
+function renderCurrentCat(cat){
+  var b=document.getElementById('listBox');b.innerHTML='';
+  data.forEach(function(n){
+    if(cat!=='ALL'&&n.c!==cat)return;
+    var d=document.createElement('div');d.className='item';
+    var badgeColor = (n.t.indexOf('✨') === 0) ? '#0f766e' : '#1d4ed8';
+    d.innerHTML='<div style="padding-right:10px"><small style="color:'+badgeColor+';font-weight:bold">'+n.c+'</small><br><b style="font-size:15px">'+n.t+'</b><br><small style="color:#64748b">'+n.s+'</small></div>';
+    var btn=document.createElement('button');btn.type='button';btn.className='btn';
+    btn.innerText='पढ़ें';
+    btn.onclick=function(){
+      document.getElementById('rT').innerText=n.t;
+      document.getElementById('rB').innerText=n.b;
+      curWiki=n.wiki;
+      addWikiBtn();
+      goTab('tabRead');
+    };
+    d.appendChild(btn);b.appendChild(d);
+  });
+}
+
+function addWikiBtn(){
+  var old=document.getElementById('wBtn'); if(old)old.remove();
+  if(!curWiki)return;
+  var wb=document.createElement('button');
+  wb.id='wBtn'; wb.type='button'; wb.className='btn';
+  wb.style.width='100%'; wb.style.marginTop='14px'; wb.style.background='#0f766e';
+  wb.innerText='🌐 पूरा आर्टिकल पढ़ें (Auto Live Notes)';
+  wb.onclick=function(){
+    wb.innerText='⏳ लोड हो रहा है...';
+    var wUrl = ['https:','','en.wikipedia.org','api','rest_v1','page','summary',encodeURIComponent(curWiki)].join('/');
+    fetch(wUrl).then(function(r){return r.json()}).then(function(res){
+      document.getElementById('rB').innerText = (res.extract || 'जानकारी उपलब्ध नहीं');
+      wb.remove();
+    }).catch(function(){ wb.innerText='❌ इंटरनेट कनेक्शन जांचें'; });
+  };
+  document.getElementById('tabRead').appendChild(wb);
+}
+
+function goTab(id){
+  ['tab1','tab2','tabRead'].forEach(function(x){document.getElementById(x).classList.add('hide')});
+  document.getElementById(id).classList.remove('hide');
+}
+
+var qz=new Array(); var qi=0;
+function fetchLiveQuiz(){
+  document.getElementById('qQ').innerText='⏳ नए 10 सवाल लोड हो रहे हैं...';
+  var qUrl = ['https:','','opentdb.com','api.php?amount=10&type=multiple'].join('/');
+  fetch(qUrl).then(function(r){return r.json()}).then(function(res){
+    if(res.results && res.results.length){
+      qz=res.results.map(function(item){
+        var all=item.incorrect_answers.concat(new Array(item.correct_answer));
+        all.sort(function(){return 0.5-Math.random()});
+        return {q:decodeHtml(item.question), o:all.map(decodeHtml), a:all.indexOf(item.correct_answer)};
+      });
+      qi=0; loadQ();
+    }
+  }).catch(function(){
+    qz=new Array({q:'महाराष्ट्र का सबसे ऊँचा शिखर कौन-सा है?',o:new Array('कळसूबाई','साल्हेर','महाबळेश्वर'),a:0},{q:'SPPU की स्थापना कब हुई थी?',o:new Array('1949','1955','1960'),a:0});
+    qi=0; loadQ();
+  });
+}
+
+function decodeHtml(t){var e=document.createElement('textarea');e.innerHTML=t;return e.value;}
+
+function loadQ(){
+  if(!qz.length)return;
+  document.getElementById('qRes').innerText='';document.getElementById('nxtB').classList.add('hide');
+  var it=qz[qi];document.getElementById('qQ').innerText='('+(qi+1)+'/'+qz.length+') '+it.q;
+  var bx=document.getElementById('qBtns');bx.innerHTML='';
+  it.o.forEach(function(op,i){
+    var bt=document.createElement('button');bt.type='button';bt.className='opt';bt.innerText=op;
+    bt.onclick=function(){
+      bx.querySelectorAll('.opt').forEach(function(x){x.disabled=true});
+      bt.style.background=(i===it.a)?'#dcfce7':'#fee2e2';
+      document.getElementById('qRes').innerText=(i===it.a)?'✅ बिल्कुल सही जवाब!':'❌ गलत जवाब!';
+      document.getElementById('nxtB').classList.remove('hide');
+    };
+    bx.appendChild(bt);
+  });
+}
+function nxtQ(){qi++;if(qi<qz.length)loadQ();else fetchLiveQuiz();}
+
+// Auto-Login Check when App Opens
+try {
+  var savedUser = JSON.parse(localStorage.getItem('sh_active'));
+  if(savedUser && savedUser.name){
+    openHome(savedUser.name, savedUser.course);
+  }
+} catch(e){}
+</script>
+</body>
+</html>
